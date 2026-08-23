@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { href: "/monthly-comparison", label: "Comparativo" },
   { href: "/trends", label: "Tendencias" },
   { href: "/financial-health", label: "Salud financiera" },
+  { href: "/alerts", label: "Alertas" },
   { href: "/settings", label: "Configuración" },
 ] as const;
 
