@@ -1,5 +1,10 @@
 import { listAccounts, type AccountListItem } from "@/modules/money/accounts";
-import { listTransactions, type TransactionListItem } from "@/modules/money/transactions";
+import {
+  getIncomeExpenseTotals,
+  getTopExpenseCategories,
+  listTransactions,
+  type TransactionListItem,
+} from "@/modules/money/transactions";
 import { listBudgets, type BudgetListItem } from "@/modules/planning/budgets";
 import { listGoals, type GoalListItem } from "@/modules/planning/goals";
 import { getNetWorth } from "@/modules/wealth/net-worth";
@@ -9,10 +14,6 @@ import {
   normalizePeriod,
   periodToDateRange,
 } from "@/shared/dates/month-period";
-import {
-  getMonthlySummary,
-  getTopExpenseCategories,
-} from "../infrastructure/dashboard-read-model";
 
 const TOP_CATEGORIES_LIMIT = 6;
 const RECENT_TRANSACTIONS_LIMIT = 5;
@@ -54,13 +55,16 @@ export type DashboardData = {
 
 /**
  * Modelo de lectura del Dashboard (docs/04-api/dashboard.md;
- * docs/02-architecture/folder-structure.md, sección 46): combina
- * agregaciones SQL propias (resumen del mes, categorías) con casos de uso
- * públicos ya existentes de Money (`listAccounts`, `listTransactions`),
- * Planning (`listBudgets`, `listGoals`) y Wealth (`getNetWorth`, el
- * cálculo canónico de patrimonio neto — docs/04-api/dashboard.md, sección
- * 5: "financialState.netWorth proviene de GET /api/v1/net-worth").
- * Nunca escribe nada (DASH-005).
+ * docs/02-architecture/folder-structure.md, sección 46): combina casos de
+ * uso públicos ya existentes de Money (`listAccounts`, `listTransactions`,
+ * `getIncomeExpenseTotals`, `getTopExpenseCategories`), Planning
+ * (`listBudgets`, `listGoals`) y Wealth (`getNetWorth`, el cálculo
+ * canónico de patrimonio neto — docs/04-api/dashboard.md, sección 5:
+ * "financialState.netWorth proviene de GET /api/v1/net-worth"). Ya no
+ * mantiene sus propias agregaciones SQL (`getMonthlySummary`/
+ * `getTopExpenseCategories` vivían en `infrastructure/dashboard-read-model.ts`
+ * antes de que existieran esos contratos públicos en Money). Nunca
+ * escribe nada (DASH-005).
  */
 export async function getDashboard(
   userId: string,
@@ -79,7 +83,7 @@ export async function getDashboard(
     netWorth,
   ] = await Promise.all([
     listAccounts(userId, { status: "ACTIVE" }),
-    getMonthlySummary(userId, from, to),
+    getIncomeExpenseTotals(userId, from, to),
     getTopExpenseCategories(userId, from, to, TOP_CATEGORIES_LIMIT),
     listTransactions(
       userId,

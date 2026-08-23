@@ -38,6 +38,8 @@ export { getExpenseTotalsByCategory } from "./application/get-expense-totals-by-
 export type { ExpenseTotalByCategory } from "./application/get-expense-totals-by-category";
 export { getIncomeExpenseTotals } from "./application/get-income-expense-totals";
 export type { IncomeExpenseTotals } from "./application/get-income-expense-totals";
+export { getTopExpenseCategories } from "./application/get-top-expense-categories";
+export type { TopExpenseCategoryRow } from "./application/get-top-expense-categories";
 export {
   TRANSACTION_TYPES,
   TRANSACTION_TYPE_LABELS,

@@ -1,4 +1,8 @@
 import { listAccounts } from "@/modules/money/accounts";
+import {
+  getIncomeExpenseTotals,
+  getTopExpenseCategories,
+} from "@/modules/money/transactions";
 import { Money } from "@/shared/money/money";
 import {
   currentPeriod,
@@ -6,11 +10,7 @@ import {
   periodToDateRange,
   previousPeriod,
 } from "@/shared/dates/month-period";
-import {
-  getExpenseAmountsForCategories,
-  getMonthlyTotals,
-  getTopExpenseCategories,
-} from "../infrastructure/monthly-comparison-read-model";
+import { getExpenseAmountsForCategories } from "../infrastructure/monthly-comparison-read-model";
 
 const TOP_CATEGORIES_LIMIT = 6;
 /** Moneda usada cuando el usuario todavía no tiene ninguna cuenta. */
@@ -58,8 +58,8 @@ export async function getMonthlyComparison(
 
   const [accounts, currentTotals, previousTotals, topCategoryRows] = await Promise.all([
     listAccounts(userId, { status: "ACTIVE" }),
-    getMonthlyTotals(userId, currentRange.from, currentRange.to),
-    getMonthlyTotals(userId, previousRange.from, previousRange.to),
+    getIncomeExpenseTotals(userId, currentRange.from, currentRange.to),
+    getIncomeExpenseTotals(userId, previousRange.from, previousRange.to),
     getTopExpenseCategories(
       userId,
       currentRange.from,

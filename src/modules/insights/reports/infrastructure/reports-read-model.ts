@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, gte, inArray, isNotNull, lte, sql } from "drizzle-orm";
+import { and, eq, gte, isNotNull, lte, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/infrastructure/database/client";
 import {
@@ -7,65 +7,6 @@ import {
   financialMovements,
   financialTransactions,
 } from "@/infrastructure/database/schema";
-
-export type ReportTotals = {
-  /** Suma de movimientos INCOME confirmados del rango (positivo). */
-  income: string;
-  /** Suma de movimientos EXPENSE confirmados del rango (negativo). */
-  expense: string;
-};
-
-/**
- * Totales de ingresos/gastos de un rango arbitrario (docs/04-api/reports.md,
- * sección 3). Igual que el modelo de lectura del Dashboard
- * (`getMonthlySummary`), pero sin acotar el rango a un mes calendario y
- * con filtros opcionales por cuenta y categoría (mismos parámetros que
- * `GET /reports/summary`). Excluye TRANSFER y CREDIT_CARD_PAYMENT
- * (RN-REP-002); solo transacciones CONFIRMED participan (RN-REP-001), lo
- * que excluye automáticamente a las REVERSED.
- */
-export async function getReportTotals(
-  userId: string,
-  from: string,
-  to: string,
-  accountId?: string,
-  categoryId?: string,
-): Promise<ReportTotals> {
-  const conditions = [
-    eq(financialTransactions.userId, userId),
-    eq(financialTransactions.status, "CONFIRMED"),
-    inArray(financialTransactions.transactionType, ["INCOME", "EXPENSE"]),
-    gte(financialTransactions.operationDate, from),
-    lte(financialTransactions.operationDate, to),
-  ];
-  if (accountId) {
-    conditions.push(eq(financialMovements.accountId, accountId));
-  }
-  if (categoryId) {
-    // Incluye la categoría filtrada y, si es una raíz, sus subcategorías.
-    conditions.push(
-      sql`(${financialTransactions.categoryId} = ${categoryId} or ${financialCategories.parentCategoryId} = ${categoryId})`,
-    );
-  }
-
-  const [row] = await db
-    .select({
-      income: sql<string>`coalesce(sum(${financialMovements.amount}) filter (where ${financialTransactions.transactionType} = 'INCOME'), 0)`,
-      expense: sql<string>`coalesce(sum(${financialMovements.amount}) filter (where ${financialTransactions.transactionType} = 'EXPENSE'), 0)`,
-    })
-    .from(financialTransactions)
-    .innerJoin(
-      financialMovements,
-      eq(financialMovements.transactionId, financialTransactions.transactionId),
-    )
-    .leftJoin(
-      financialCategories,
-      eq(financialCategories.categoryId, financialTransactions.categoryId),
-    )
-    .where(and(...conditions));
-
-  return row ?? { income: "0", expense: "0" };
-}
 
 export type ReportCategoryRow = {
   categoryId: string;

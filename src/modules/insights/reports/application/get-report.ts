@@ -1,11 +1,11 @@
 import { listAccounts } from "@/modules/money/accounts";
+import { getIncomeExpenseTotals } from "@/modules/money/transactions";
 import { Money } from "@/shared/money/money";
 import { ok, type Result } from "@/shared/domain/result";
 import type { InvalidRangeError, RangeTooLargeError } from "../domain/report-errors";
 import { validateReportRange } from "./support/validate-report-range";
 import {
   getReportCategoryBreakdown,
-  getReportTotals,
   type ReportCategoryRow,
 } from "../infrastructure/reports-read-model";
 
@@ -50,8 +50,10 @@ export type ReportData = {
 /**
  * Modelo de lectura de Reportes (docs/04-api/reports.md, sección 3;
  * docs/02-architecture/folder-structure.md, sección 46): combina
- * agregaciones SQL propias con el mismo contrato público de Accounts que
- * usa el Dashboard, sin escribir nada (REP-001).
+ * `getIncomeExpenseTotals` (Money, contrato público compartido con
+ * Dashboard/Comparativo mensual/Tendencias) con `listAccounts` y su
+ * propia consulta de desglose por categoría (`getReportCategoryBreakdown`,
+ * sin duplicado en otro módulo). Nunca escribe nada (REP-001).
  */
 export async function getReport(
   userId: string,
@@ -64,7 +66,13 @@ export async function getReport(
 
   const [accounts, totals, breakdownRows] = await Promise.all([
     listAccounts(userId, { status: "ACTIVE" }),
-    getReportTotals(userId, input.from, input.to, input.accountId, input.categoryId),
+    getIncomeExpenseTotals(
+      userId,
+      input.from,
+      input.to,
+      input.accountId,
+      input.categoryId,
+    ),
     getReportCategoryBreakdown(
       userId,
       input.from,

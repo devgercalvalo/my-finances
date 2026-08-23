@@ -1,4 +1,5 @@
 import { listAccounts } from "@/modules/money/accounts";
+import { getIncomeExpenseTotals } from "@/modules/money/transactions";
 import { Money } from "@/shared/money/money";
 import {
   currentPeriod,
@@ -6,7 +7,6 @@ import {
   periodToDateRange,
   shiftPeriod,
 } from "@/shared/dates/month-period";
-import { getMonthlyTotals } from "../infrastructure/trend-read-model";
 
 /** RN-TRD-003: cantidades de meses permitidas; cualquier otro valor se normaliza a 6. */
 export const MONTHS_COUNT_OPTIONS = [6, 12, 24] as const;
@@ -64,7 +64,7 @@ export async function getMonthlyTrend(
   const totalsPerMonth = await Promise.all(
     periods.map((period) => {
       const range = periodToDateRange(period);
-      return getMonthlyTotals(userId, range.from, range.to);
+      return getIncomeExpenseTotals(userId, range.from, range.to);
     }),
   );
 
