@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de Mis Finanzas — docs/05-ui/design-system.md, secciones 4-7.
+ * Paleta clara por defecto; se redefine bajo prefers-color-scheme: dark.
+ * El modo oscuro explícito (toggle) no está decidido para el MVP
+ * (design-system.md, sección 4.3): solo seguimos la preferencia del SO.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --color-background: #ffffff;
+  --color-surface: #f7f7f8;
+  --color-border: #e5e5e5;
+  --color-text-primary: #171717;
+  --color-text-secondary: #6b7280;
+
+  /* Colores financieros semánticos (docs/05-ui/design-system.md, 4.2) */
+  --color-positive: #1a7f4e;
+  --color-negative: #b3261e;
+  --color-warning: #b5720c;
+  --color-neutral: #52525b;
+
+  --color-primary: #17403a;
+  --color-primary-foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    --color-background: #0a0a0a;
+    --color-surface: #151515;
+    --color-border: #2a2a2a;
+    --color-text-primary: #ededed;
+    --color-text-secondary: #9ca3af;
+
+    --color-positive: #4ade80;
+    --color-negative: #f87171;
+    --color-warning: #facc15;
+    --color-neutral: #a1a1aa;
+
+    --color-primary: #4ade80;
+    --color-primary-foreground: #0a0a0a;
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+}

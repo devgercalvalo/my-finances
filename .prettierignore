@@ -1,0 +1,7 @@
+# Archivos generados por la CLI de Supabase (runtime de Edge Functions,
+# metadata de ramas, etc.), no son código propio del proyecto.
+supabase/.temp/
+supabase/.branches/
+
+# Migraciones de Drizzle: SQL generado, no debe reformatearse.
+drizzle/migrations/
