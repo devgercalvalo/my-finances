@@ -15,6 +15,10 @@ export default function SettingsPage() {
       <Link href="/settings/categories" className="text-sm underline">
         Administrar categorías →
       </Link>
+      <br />
+      <Link href="/settings/rules" className="text-sm underline">
+        Reglas de categorización automática →
+      </Link>
     </div>
   );
 }

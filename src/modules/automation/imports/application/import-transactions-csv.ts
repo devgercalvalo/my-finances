@@ -1,3 +1,4 @@
+import { suggestCategory } from "@/modules/automation/categorization-rules";
 import { listAccounts } from "@/modules/money/accounts";
 import { listCategories, type CategoryTreeNode } from "@/modules/money/categories";
 import { registerExpense, registerIncome } from "@/modules/money/transactions";
@@ -104,6 +105,14 @@ export async function importTransactionsCsv(
         continue;
       }
       categoryId = category.categoryId;
+    } else {
+      // RN-CAT-RULE-002: sin categoría en el archivo, se intenta sugerir
+      // una con las reglas de categorización del usuario.
+      categoryId = await suggestCategory(
+        userId,
+        description ?? "",
+        type as "INCOME" | "EXPENSE",
+      );
     }
 
     const notes = `Importado desde CSV el ${today}.`;

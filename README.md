@@ -91,7 +91,7 @@ No hay pantalla de registro público — crea tu primer usuario vía Supabase St
 
 ## Funcionalidades implementadas
 
-Fases 1, 2 y 4 del roadmap (`docs/00-product/roadmap.md`) completas, Fase 3 completa dentro de lo que sus propios docs aprobados permiten, y Fase 5 iniciada (la Fase 2 — Reports, Comparativo mensual, Tendencias, Salud financiera, Alertas — y la primera pieza de Fase 5 — Importación CSV — se documentaron y construyeron en este mismo desarrollo; ver [`CHANGELOG.md`](./CHANGELOG.md) para el detalle de qué doc es original del producto y cuál fue redactada por el agente):
+Fases 1, 2 y 4 del roadmap (`docs/00-product/roadmap.md`) completas, Fase 3 completa dentro de lo que sus propios docs aprobados permiten, y Fase 5 con dos piezas (la Fase 2 completa — Reports, Comparativo mensual, Tendencias, Salud financiera, Alertas — y el inicio de Fase 5 — Importación CSV, Reglas de categorización — se documentaron y construyeron en este mismo desarrollo; ver [`CHANGELOG.md`](./CHANGELOG.md) para el detalle de qué doc es original del producto y cuál fue redactada por el agente):
 
 | Módulo                   | Bounded Context | Rutas                                           | Qué hace                                                                                                                                   |
 | ------------------------ | --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -106,6 +106,7 @@ Fases 1, 2 y 4 del roadmap (`docs/00-product/roadmap.md`) completas, Fase 3 comp
 | Salud financiera         | Insights        | `/financial-health`                             | Fondo de emergencia y endeudamiento (en meses), con clasificación cualitativa.                                                             |
 | Alertas                  | Insights        | `/alerts`                                       | Presupuestos cerca de su límite/excedidos y señales de riesgo en salud financiera, en un solo lugar.                                       |
 | Importación CSV          | Automation      | `/transactions/import`                          | Importa transacciones desde un CSV con el mismo formato que exporta Reportes.                                                              |
+| Reglas de categorización | Automation      | `/settings/rules`                               | "Si la descripción contiene X, asigna la categoría Y" — se aplican al importar CSV.                                                        |
 | Budgets                  | Planning        | `/budgets`                                      | Presupuestos mensuales por categoría con consumo calculado en tiempo real.                                                                 |
 | Goals                    | Planning        | `/goals`                                        | Metas financieras con aportaciones vinculadas a transacciones reales (nunca montos sueltos).                                               |
 | Assets                   | Wealth          | `/wealth/assets`                                | Activos con historial de valuaciones (el valor vigente es siempre la más reciente).                                                        |
