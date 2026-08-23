@@ -39,7 +39,7 @@ export function TransactionFilters({
       <div className="flex flex-col gap-1">
         <label
           htmlFor="from"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Desde
         </label>
@@ -47,7 +47,7 @@ export function TransactionFilters({
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="to" className="text-xs font-medium text-[--color-text-secondary]">
+        <label htmlFor="to" className="text-xs font-medium text-(--color-text-secondary)">
           Hasta
         </label>
         <Input id="to" name="to" type="date" defaultValue={values.to ?? ""} />
@@ -56,7 +56,7 @@ export function TransactionFilters({
       <div className="flex flex-col gap-1">
         <label
           htmlFor="accountId"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Cuenta
         </label>
@@ -64,7 +64,7 @@ export function TransactionFilters({
           id="accountId"
           name="accountId"
           defaultValue={values.accountId ?? ""}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Todas</option>
           {accounts.map((account) => (
@@ -78,7 +78,7 @@ export function TransactionFilters({
       <div className="flex flex-col gap-1">
         <label
           htmlFor="categoryId"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Categoría
         </label>
@@ -86,7 +86,7 @@ export function TransactionFilters({
           id="categoryId"
           name="categoryId"
           defaultValue={values.categoryId ?? ""}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Todas</option>
           {categories.map((category) => (
@@ -100,7 +100,7 @@ export function TransactionFilters({
       <div className="flex flex-col gap-1">
         <label
           htmlFor="transactionType"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Tipo
         </label>
@@ -108,7 +108,7 @@ export function TransactionFilters({
           id="transactionType"
           name="transactionType"
           defaultValue={values.transactionType ?? ""}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Todos</option>
           {TRANSACTION_TYPES.map((type) => (
@@ -122,7 +122,7 @@ export function TransactionFilters({
       <div className="flex flex-col gap-1">
         <label
           htmlFor="status"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Estado
         </label>
@@ -130,7 +130,7 @@ export function TransactionFilters({
           id="status"
           name="status"
           defaultValue={values.status ?? ""}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Todos</option>
           {TRANSACTION_STATUSES.map((status) => (
@@ -144,7 +144,7 @@ export function TransactionFilters({
       <div className="flex flex-1 flex-col gap-1">
         <label
           htmlFor="search"
-          className="text-xs font-medium text-[--color-text-secondary]"
+          className="text-xs font-medium text-(--color-text-secondary)"
         >
           Buscar
         </label>

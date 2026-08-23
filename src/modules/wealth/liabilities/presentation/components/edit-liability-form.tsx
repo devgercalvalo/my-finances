@@ -41,7 +41,7 @@ export function EditLiabilityForm({ liability }: { liability: LiabilityDetail })
           name="liabilityType"
           required
           defaultValue={liability.liabilityType}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           {LIABILITY_TYPES.map((type) => (
             <option key={type} value={type}>
@@ -54,7 +54,7 @@ export function EditLiabilityForm({ liability }: { liability: LiabilityDetail })
       <div className="flex flex-col gap-1">
         <label htmlFor="estimatedPayoffDate" className="text-sm font-medium">
           Fecha estimada de liquidación{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="estimatedPayoffDate"
@@ -66,7 +66,7 @@ export function EditLiabilityForm({ liability }: { liability: LiabilityDetail })
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="description"
@@ -76,7 +76,7 @@ export function EditLiabilityForm({ liability }: { liability: LiabilityDetail })
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

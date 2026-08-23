@@ -24,11 +24,11 @@ export function TransactionRow({ transaction }: { transaction: TransactionListIt
   return (
     <Link
       href={`/transactions/${transaction.transactionId}`}
-      className="flex flex-col gap-1 border-b border-[--color-border] px-4 py-3 transition-colors last:border-b-0 hover:bg-[--color-surface] sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-1 border-b border-(--color-border) px-4 py-3 transition-colors last:border-b-0 hover:bg-(--color-surface) sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex flex-col gap-0.5">
         <span className="font-medium">{transaction.description}</span>
-        <span className="text-xs text-[--color-text-secondary]">
+        <span className="text-xs text-(--color-text-secondary)">
           {[
             transaction.categoryName,
             accountsLabel,
@@ -40,7 +40,7 @@ export function TransactionRow({ transaction }: { transaction: TransactionListIt
       </div>
       <div className="flex items-center gap-3">
         {transaction.status !== "CONFIRMED" && (
-          <span className="text-xs text-[--color-text-secondary]">
+          <span className="text-xs text-(--color-text-secondary)">
             {TRANSACTION_STATUS_LABELS[transaction.status as TransactionStatus] ??
               transaction.status}
           </span>

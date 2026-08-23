@@ -15,11 +15,11 @@ export function VariationBadge({
   positiveIsGood?: boolean;
 }) {
   if (variationPercentage === null) {
-    return <span className="text-xs text-[--color-text-secondary]">Sin dato</span>;
+    return <span className="text-xs text-(--color-text-secondary)">Sin dato</span>;
   }
 
   if (variationPercentage === 0) {
-    return <span className="text-xs text-[--color-text-secondary]">Sin cambio</span>;
+    return <span className="text-xs text-(--color-text-secondary)">Sin cambio</span>;
   }
 
   const isGood = positiveIsGood ? variationPercentage > 0 : variationPercentage < 0;
@@ -29,7 +29,7 @@ export function VariationBadge({
     <span
       className={cn(
         "text-xs font-medium",
-        isGood ? "text-[--color-positive]" : "text-[--color-negative]",
+        isGood ? "text-(--color-positive)" : "text-(--color-negative)",
       )}
     >
       {sign}

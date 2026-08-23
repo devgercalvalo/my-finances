@@ -35,7 +35,7 @@ export function CreateAccountForm() {
           name="accountType"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona un tipo
@@ -64,14 +64,14 @@ export function CreateAccountForm() {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="institutionName" className="text-sm font-medium">
-          Institución <span className="text-[--color-text-secondary]">(opcional)</span>
+          Institución <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="institutionName" name="institutionName" maxLength={150} />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="description" name="description" />
       </div>
@@ -79,13 +79,13 @@ export function CreateAccountForm() {
       <div className="flex flex-col gap-1">
         <label htmlFor="openedOn" className="text-sm font-medium">
           Fecha de apertura{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="openedOn" name="openedOn" type="date" />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

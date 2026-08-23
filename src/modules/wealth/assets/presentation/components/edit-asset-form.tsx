@@ -35,7 +35,7 @@ export function EditAssetForm({ asset }: { asset: AssetDetail }) {
           name="assetType"
           required
           defaultValue={asset.assetType}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           {ASSET_TYPES.map((type) => (
             <option key={type} value={type}>
@@ -47,7 +47,7 @@ export function EditAssetForm({ asset }: { asset: AssetDetail }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="description"
@@ -57,7 +57,7 @@ export function EditAssetForm({ asset }: { asset: AssetDetail }) {
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

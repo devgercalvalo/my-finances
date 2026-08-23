@@ -43,9 +43,9 @@ export function CurrencyAmount({
     <span
       className={cn(
         "font-mono tabular-nums",
-        resolvedTone === "positive" && "text-[--color-positive]",
-        resolvedTone === "negative" && "text-[--color-negative]",
-        resolvedTone === "neutral" && "text-[--color-text-primary]",
+        resolvedTone === "positive" && "text-(--color-positive)",
+        resolvedTone === "negative" && "text-(--color-negative)",
+        resolvedTone === "neutral" && "text-(--color-text-primary)",
         className,
       )}
     >

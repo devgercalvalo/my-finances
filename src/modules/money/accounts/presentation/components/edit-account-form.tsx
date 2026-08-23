@@ -32,7 +32,7 @@ export function EditAccountForm({ account }: { account: AccountDetail }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="institutionName" className="text-sm font-medium">
-          Institución <span className="text-[--color-text-secondary]">(opcional)</span>
+          Institución <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="institutionName"
@@ -44,7 +44,7 @@ export function EditAccountForm({ account }: { account: AccountDetail }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="description"
@@ -56,7 +56,7 @@ export function EditAccountForm({ account }: { account: AccountDetail }) {
       <div className="flex flex-col gap-1">
         <label htmlFor="openedOn" className="text-sm font-medium">
           Fecha de apertura{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="openedOn"
@@ -67,12 +67,12 @@ export function EditAccountForm({ account }: { account: AccountDetail }) {
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}
       {state.success && (
-        <p className="text-sm text-[--color-positive]">Cambios guardados.</p>
+        <p className="text-sm text-(--color-positive)">Cambios guardados.</p>
       )}
 
       <Button type="submit" disabled={isPending}>

@@ -18,7 +18,7 @@ const ACTIONS = [
 export function QuickActionsSection() {
   return (
     <section>
-      <h2 className="mb-3 text-sm font-medium text-[--color-text-secondary]">
+      <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Acciones rápidas
       </h2>
       <div className="flex flex-wrap gap-2">

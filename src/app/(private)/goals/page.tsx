@@ -29,14 +29,14 @@ export default async function GoalsPage({
 
       <form className="flex items-end gap-2" method="get">
         <div className="flex flex-col gap-1">
-          <label htmlFor="status" className="text-xs text-[--color-text-secondary]">
+          <label htmlFor="status" className="text-xs text-(--color-text-secondary)">
             Estado
           </label>
           <select
             id="status"
             name="status"
             defaultValue={status || "ACTIVE"}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="ACTIVE">Activas</option>
             <option value="PAUSED">Pausadas</option>
@@ -47,7 +47,7 @@ export default async function GoalsPage({
       </form>
 
       {goals.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {status && status !== "ACTIVE" ? (
             "No tienes metas en este estado."
           ) : (

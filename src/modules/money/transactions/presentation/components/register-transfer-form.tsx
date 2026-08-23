@@ -35,7 +35,7 @@ export function RegisterTransferForm({ accounts }: { accounts: AccountOption[] }
           name="sourceAccountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una cuenta
@@ -57,7 +57,7 @@ export function RegisterTransferForm({ accounts }: { accounts: AccountOption[] }
           name="destinationAccountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una cuenta
@@ -111,7 +111,7 @@ export function RegisterTransferForm({ accounts }: { accounts: AccountOption[] }
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

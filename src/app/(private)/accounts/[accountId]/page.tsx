@@ -33,13 +33,13 @@ export default async function AccountDetailPage({
             <ArchiveAccountButton accountId={account.accountId} />
           )}
         </div>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {ACCOUNT_TYPE_LABELS[account.accountType as AccountType] ?? account.accountType}{" "}
           · {account.currencyCode}
         </p>
 
         <div className="mt-4">
-          <span className="text-sm text-[--color-text-secondary]">
+          <span className="text-sm text-(--color-text-secondary)">
             {isCreditCard ? "Deuda actual" : "Saldo actual"}
           </span>
           <CurrencyAmount

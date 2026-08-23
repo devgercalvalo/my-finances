@@ -1,8 +1,10 @@
 /**
  * Utilidades para trabajar con periodos mensuales (`YYYY-MM`), usadas por
- * más de un módulo (Insights/Dashboard, Planning/Budgets) — candidato
- * legítimo a `shared` según docs/02-architecture/folder-structure.md,
- * sección 40 (reutilización real, sin lenguaje específico de un contexto).
+ * más de un módulo (Insights/Dashboard, Insights/Reports,
+ * Insights/Monthly-comparison, Insights/Trends, Planning/Budgets) —
+ * candidato legítimo a `shared` según
+ * docs/02-architecture/folder-structure.md, sección 40 (reutilización
+ * real, sin lenguaje específico de un contexto).
  */
 const PERIOD_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -23,11 +25,19 @@ export function normalizePeriod(period: string | undefined | null): string {
   return currentPeriod();
 }
 
+/**
+ * `period` desplazado `offsetMonths` meses calendario (negativo hacia el
+ * pasado, positivo hacia el futuro).
+ */
+export function shiftPeriod(period: string, offsetMonths: number): string {
+  const [year, month] = period.split("-").map(Number);
+  const date = new Date(year, month - 1 + offsetMonths, 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
 /** El mes calendario inmediatamente anterior a `period` (`YYYY-MM`). */
 export function previousPeriod(period: string): string {
-  const [year, month] = period.split("-").map(Number);
-  const date = new Date(year, month - 2, 1);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+  return shiftPeriod(period, -1);
 }
 
 export type DateRange = { from: string; to: string };

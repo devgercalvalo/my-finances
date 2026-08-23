@@ -16,11 +16,11 @@ export function TopCategoriesSection({
 }) {
   return (
     <Card>
-      <h2 className="mb-3 text-sm font-medium text-[--color-text-secondary]">
+      <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Gastos por categoría
       </h2>
       {categories.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no tienes gastos categorizados este mes.
         </p>
       ) : (
@@ -35,14 +35,14 @@ export function TopCategoriesSection({
                     currency={currency}
                     tone="neutral"
                   />
-                  <span className="text-xs text-[--color-text-secondary]">
+                  <span className="text-xs text-(--color-text-secondary)">
                     {category.percentage}%
                   </span>
                 </div>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-[--color-border]">
+              <div className="h-1.5 w-full rounded-full bg-(--color-border)">
                 <div
-                  className="h-1.5 rounded-full bg-[--color-negative]"
+                  className="h-1.5 rounded-full bg-(--color-negative)"
                   style={{ width: `${Math.min(100, Math.max(0, category.percentage))}%` }}
                 />
               </div>

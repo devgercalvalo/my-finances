@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/wealth", label: "Patrimonio" },
   { href: "/reports", label: "Reportes" },
   { href: "/monthly-comparison", label: "Comparativo" },
+  { href: "/trends", label: "Tendencias" },
   { href: "/settings", label: "Configuración" },
 ] as const;
 
@@ -27,8 +28,8 @@ export default async function PrivateLayout({ children }: { children: React.Reac
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-[--color-border] px-6 py-3">
-        <span className="text-sm text-[--color-text-secondary]">{user?.email}</span>
+      <header className="flex items-center justify-between border-b border-(--color-border) px-6 py-3">
+        <span className="text-sm text-(--color-text-secondary)">{user?.email}</span>
         <form action={signOutAction}>
           <Button type="submit" variant="ghost" size="sm">
             Cerrar sesión
@@ -37,14 +38,14 @@ export default async function PrivateLayout({ children }: { children: React.Reac
       </header>
 
       <div className="flex flex-1">
-        <aside className="hidden w-56 shrink-0 border-r border-[--color-border] p-4 md:block">
+        <aside className="hidden w-56 shrink-0 border-r border-(--color-border) p-4 md:block">
           <div className="mb-6 text-lg font-semibold">Mis Finanzas</div>
           <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-3 py-2 text-sm text-[--color-text-primary] hover:bg-[--color-surface]"
+                className="rounded-md px-3 py-2 text-sm text-(--color-text-primary) hover:bg-(--color-surface)"
               >
                 {item.label}
               </Link>

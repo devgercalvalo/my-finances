@@ -26,12 +26,12 @@ export default async function LiabilitiesPage({
         </Link>
       </div>
 
-      <p className="text-sm text-[--color-text-secondary]">
+      <p className="text-sm text-(--color-text-secondary)">
         La deuda de tus tarjetas de crédito se muestra en Cuentas, no aquí.
       </p>
 
       {liabilitiesList.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no has registrado deudas.
           <br />
           Agrega tus créditos o préstamos para ver tu patrimonio neto completo.

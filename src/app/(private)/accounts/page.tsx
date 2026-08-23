@@ -19,7 +19,7 @@ export default async function AccountsPage() {
       </div>
 
       {accounts.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no tienes cuentas.
           <br />
           Comienza agregando la primera para registrar tus movimientos.

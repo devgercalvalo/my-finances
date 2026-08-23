@@ -45,7 +45,7 @@ export function CreateAssetForm() {
           required
           defaultValue=""
           onChange={(event) => setAssetType(event.target.value)}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona un tipo
@@ -57,7 +57,7 @@ export function CreateAssetForm() {
           ))}
         </select>
         {assetType === "CASH" && (
-          <p className="mt-1 text-xs text-[--color-text-secondary]">
+          <p className="mt-1 text-xs text-(--color-text-secondary)">
             El dinero que ya está en tus cuentas (bancos, efectivo, wallets) no necesita
             registrarse aquí: ya forma parte de tu patrimonio automáticamente. Usa este
             tipo solo para dinero que no esté representado por ninguna cuenta.
@@ -109,7 +109,7 @@ export function CreateAssetForm() {
       <div className="flex flex-col gap-1">
         <label htmlFor="acquisitionDate" className="text-sm font-medium">
           Fecha de adquisición{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="acquisitionDate" name="acquisitionDate" type="date" max={today} />
       </div>
@@ -117,20 +117,20 @@ export function CreateAssetForm() {
       <div className="flex flex-col gap-1">
         <label htmlFor="acquisitionValue" className="text-sm font-medium">
           Valor de adquisición{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="acquisitionValue" name="acquisitionValue" inputMode="decimal" />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="description" name="description" />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

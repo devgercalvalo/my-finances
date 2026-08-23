@@ -58,7 +58,7 @@ export function RegisterBalanceForm({ liabilityId }: { liabilityId: string }) {
           id="source"
           name="source"
           defaultValue="PAYMENT"
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           {BALANCE_SOURCES.map((source) => (
             <option key={source} value={source}>
@@ -70,18 +70,18 @@ export function RegisterBalanceForm({ liabilityId }: { liabilityId: string }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="notes" className="text-sm font-medium">
-          Notas <span className="text-[--color-text-secondary]">(opcional)</span>
+          Notas <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="notes" name="notes" />
       </div>
 
-      <p className="text-xs text-[--color-text-secondary]">
+      <p className="text-xs text-(--color-text-secondary)">
         Este saldo se actualiza manualmente. Aún no calculamos automáticamente el efecto
         de tus pagos registrados en Movimientos.
       </p>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

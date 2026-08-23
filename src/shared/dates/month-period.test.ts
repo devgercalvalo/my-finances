@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { normalizePeriod, periodToDateRange, previousPeriod } from "./month-period";
+import {
+  normalizePeriod,
+  periodToDateRange,
+  previousPeriod,
+  shiftPeriod,
+} from "./month-period";
+
+describe("shiftPeriod", () => {
+  it("avanza hacia el pasado cruzando el límite de año", () => {
+    expect(shiftPeriod("2026-01", -6)).toBe("2025-07");
+  });
+
+  it("avanza hacia el futuro cruzando el límite de año", () => {
+    expect(shiftPeriod("2026-11", 3)).toBe("2027-02");
+  });
+
+  it("con offset 0 devuelve el mismo periodo", () => {
+    expect(shiftPeriod("2026-05", 0)).toBe("2026-05");
+  });
+});
 
 describe("previousPeriod", () => {
   it("regresa un mes dentro del mismo año", () => {

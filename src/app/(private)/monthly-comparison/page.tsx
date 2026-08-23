@@ -30,14 +30,14 @@ export default async function MonthlyComparisonPage({
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold">Comparativo mensual</h1>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           ¿Este mes estoy mejor o peor que el mes pasado?
         </p>
       </div>
 
       <form className="flex items-end gap-2" method="get">
         <div className="flex flex-col gap-1">
-          <label htmlFor="period" className="text-xs text-[--color-text-secondary]">
+          <label htmlFor="period" className="text-xs text-(--color-text-secondary)">
             Mes
           </label>
           <Input id="period" name="period" type="month" defaultValue={period} />
@@ -48,7 +48,7 @@ export default async function MonthlyComparisonPage({
       </form>
 
       {!hasAnyData ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           No encontramos movimientos en este mes ni en el anterior.
           <br />
           Registra tu primer ingreso o gasto para empezar a comparar.

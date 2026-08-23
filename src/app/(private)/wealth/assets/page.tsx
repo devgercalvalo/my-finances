@@ -26,14 +26,14 @@ export default async function AssetsPage({
 
       <form className="flex items-end gap-2" method="get">
         <div className="flex flex-col gap-1">
-          <label htmlFor="status" className="text-xs text-[--color-text-secondary]">
+          <label htmlFor="status" className="text-xs text-(--color-text-secondary)">
             Estado
           </label>
           <select
             id="status"
             name="status"
             defaultValue={status || "ACTIVE"}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="ACTIVE">Activos</option>
             <option value="SOLD">Vendidos</option>
@@ -43,7 +43,7 @@ export default async function AssetsPage({
       </form>
 
       {assets.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no has registrado activos.
           <br />
           Agrega tus bienes (inmuebles, vehículos, inversiones) para ver tu patrimonio

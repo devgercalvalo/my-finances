@@ -43,13 +43,13 @@ export default async function BudgetDetailPage({
             <DeactivateBudgetButton budgetId={budget.budgetId} />
           )}
         </div>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Categorías: {budget.categories.map((category) => category.name).join(", ")}
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">Presupuestado</span>
+            <span className="text-xs text-(--color-text-secondary)">Presupuestado</span>
             <CurrencyAmount
               amount={budget.amount}
               currency={budget.currencyCode}
@@ -57,7 +57,7 @@ export default async function BudgetDetailPage({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">Gastado</span>
+            <span className="text-xs text-(--color-text-secondary)">Gastado</span>
             <CurrencyAmount
               amount={budget.consumedAmount}
               currency={budget.currencyCode}
@@ -65,7 +65,7 @@ export default async function BudgetDetailPage({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">Disponible</span>
+            <span className="text-xs text-(--color-text-secondary)">Disponible</span>
             <CurrencyAmount
               amount={budget.availableAmount}
               currency={budget.currencyCode}
@@ -73,19 +73,19 @@ export default async function BudgetDetailPage({
           </div>
         </div>
 
-        <div className="mt-3 h-2 w-full rounded-full bg-[--color-border]">
+        <div className="mt-3 h-2 w-full rounded-full bg-(--color-border)">
           <div
             className={`h-2 rounded-full ${
               progressStatus === "exceeded"
-                ? "bg-[--color-negative]"
+                ? "bg-(--color-negative)"
                 : progressStatus === "warning"
-                  ? "bg-[--color-warning]"
-                  : "bg-[--color-positive]"
+                  ? "bg-(--color-warning)"
+                  : "bg-(--color-positive)"
             }`}
             style={{ width: `${Math.min(100, Math.max(0, budget.consumedPercentage))}%` }}
           />
         </div>
-        <p className="mt-1 text-sm text-[--color-text-secondary]">
+        <p className="mt-1 text-sm text-(--color-text-secondary)">
           {budget.consumedPercentage}%{progressStatus === "exceeded" ? " · Excedido" : ""}
         </p>
       </div>

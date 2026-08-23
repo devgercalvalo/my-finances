@@ -17,11 +17,11 @@ export function ReportCategoryBreakdownSection({
 }) {
   return (
     <Card>
-      <h2 className="mb-3 text-sm font-medium text-[--color-text-secondary]">
+      <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Gastos por categoría
       </h2>
       {categories.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           No encontramos gastos categorizados en este rango.
         </p>
       ) : (
@@ -33,11 +33,11 @@ export function ReportCategoryBreakdownSection({
                   <summary className="flex cursor-pointer list-none flex-col gap-1">
                     <CategoryBar category={category} currency={currency} />
                   </summary>
-                  <ul className="mt-2 flex flex-col gap-2 border-l border-[--color-border] pl-4">
+                  <ul className="mt-2 flex flex-col gap-2 border-l border-(--color-border) pl-4">
                     {category.subcategories.map((subcategory) => (
                       <li key={subcategory.categoryId} className="flex flex-col gap-1">
                         <div className="flex items-center justify-between text-sm">
-                          <span className="text-[--color-text-secondary]">
+                          <span className="text-(--color-text-secondary)">
                             {subcategory.name}
                           </span>
                           <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export function ReportCategoryBreakdownSection({
                               currency={currency}
                               tone="neutral"
                             />
-                            <span className="text-xs text-[--color-text-secondary]">
+                            <span className="text-xs text-(--color-text-secondary)">
                               {subcategory.percentage}%
                             </span>
                           </div>
@@ -81,21 +81,21 @@ function CategoryBar({
         <span>
           {category.name}
           {category.subcategories.length > 0 && (
-            <span className="ml-1 text-xs text-[--color-text-secondary] group-open:hidden">
+            <span className="ml-1 text-xs text-(--color-text-secondary) group-open:hidden">
               (expandir)
             </span>
           )}
         </span>
         <div className="flex items-center gap-2">
           <CurrencyAmount amount={category.amount} currency={currency} tone="neutral" />
-          <span className="text-xs text-[--color-text-secondary]">
+          <span className="text-xs text-(--color-text-secondary)">
             {category.percentage}%
           </span>
         </div>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-[--color-border]">
+      <div className="h-1.5 w-full rounded-full bg-(--color-border)">
         <div
-          className="h-1.5 rounded-full bg-[--color-negative]"
+          className="h-1.5 rounded-full bg-(--color-negative)"
           style={{ width: `${Math.min(100, Math.max(0, category.percentage))}%` }}
         />
       </div>

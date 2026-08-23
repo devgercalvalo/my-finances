@@ -13,7 +13,7 @@ export function ValuationsList({ valuations }: { valuations: AssetValuationItem[
         >
           <span className="flex flex-col">
             <span>{formatDate(valuation.valuationDate)}</span>
-            <span className="text-xs text-[--color-text-secondary]">
+            <span className="text-xs text-(--color-text-secondary)">
               {VALUATION_SOURCE_LABELS[valuation.source as ValuationSource] ??
                 valuation.source}
             </span>

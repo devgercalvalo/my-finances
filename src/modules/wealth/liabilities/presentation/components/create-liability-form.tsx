@@ -45,7 +45,7 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
           name="liabilityType"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona un tipo
@@ -101,7 +101,7 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="originalAmount" className="text-sm font-medium">
-          Monto original <span className="text-[--color-text-secondary]">(opcional)</span>
+          Monto original <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="originalAmount" name="originalAmount" inputMode="decimal" />
       </div>
@@ -109,7 +109,7 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
       <div className="flex flex-col gap-1">
         <label htmlFor="contractedOn" className="text-sm font-medium">
           Fecha de contratación{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="contractedOn" name="contractedOn" type="date" max={today} />
       </div>
@@ -117,7 +117,7 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
       <div className="flex flex-col gap-1">
         <label htmlFor="estimatedPayoffDate" className="text-sm font-medium">
           Fecha estimada de liquidación{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="estimatedPayoffDate" name="estimatedPayoffDate" type="date" />
       </div>
@@ -125,13 +125,13 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
       <div className="flex flex-col gap-1">
         <label htmlFor="relatedAssetId" className="text-sm font-medium">
           Activo relacionado{" "}
-          <span className="text-[--color-text-secondary]">(opcional)</span>
+          <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <select
           id="relatedAssetId"
           name="relatedAssetId"
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Ninguno</option>
           {assets.map((asset) => (
@@ -144,13 +144,13 @@ export function CreateLiabilityForm({ assets }: { assets: AssetOption[] }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="description" name="description" />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

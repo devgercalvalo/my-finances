@@ -13,7 +13,7 @@ export function BalanceHistoryList({ history }: { history: LiabilityBalanceItem[
         >
           <span className="flex flex-col">
             <span>{formatDate(entry.balanceDate)}</span>
-            <span className="text-xs text-[--color-text-secondary]">
+            <span className="text-xs text-(--color-text-secondary)">
               {BALANCE_SOURCE_LABELS[entry.source as BalanceSource] ?? entry.source}
             </span>
           </span>

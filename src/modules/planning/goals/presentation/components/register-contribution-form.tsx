@@ -39,7 +39,7 @@ export function RegisterContributionForm({
           Transacción
         </label>
         {transactions.length === 0 ? (
-          <p className="text-sm text-[--color-text-secondary]">
+          <p className="text-sm text-(--color-text-secondary)">
             {isFiltered ? (
               "No encontramos transacciones con esa búsqueda."
             ) : (
@@ -58,7 +58,7 @@ export function RegisterContributionForm({
             name="transactionId"
             required
             defaultValue=""
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="" disabled>
               Selecciona una transacción
@@ -99,7 +99,7 @@ export function RegisterContributionForm({
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

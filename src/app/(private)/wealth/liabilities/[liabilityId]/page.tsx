@@ -41,7 +41,7 @@ export default async function LiabilityDetailPage({
             status={liability.status}
           />
         </div>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {LIABILITY_TYPE_LABELS[liability.liabilityType as LiabilityType] ??
             liability.liabilityType}{" "}
           ·{" "}
@@ -53,14 +53,14 @@ export default async function LiabilityDetailPage({
         </p>
 
         <div className="mt-4">
-          <span className="text-sm text-[--color-text-secondary]">Saldo pendiente</span>
+          <span className="text-sm text-(--color-text-secondary)">Saldo pendiente</span>
           <CurrencyAmount
             amount={liability.outstandingBalance}
             currency={liability.currencyCode}
             tone="negative"
             className="block text-3xl"
           />
-          <span className="text-xs text-[--color-text-secondary]">
+          <span className="text-xs text-(--color-text-secondary)">
             Actualizado: {formatDate(liability.lastBalanceDate)}
           </span>
         </div>

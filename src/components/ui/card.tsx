@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-lg border border-[--color-border] bg-[--color-surface] p-4 shadow-sm",
+        "rounded-lg border border-(--color-border) bg-(--color-surface) p-4 shadow-sm",
         className,
       )}
       {...props}
@@ -26,7 +26,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-sm font-medium text-[--color-text-secondary]", className)}
+      className={cn("text-sm font-medium text-(--color-text-secondary)", className)}
       {...props}
     />
   );
@@ -36,5 +36,5 @@ export function CardContent({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("text-[--color-text-primary]", className)} {...props} />;
+  return <div className={cn("text-(--color-text-primary)", className)} {...props} />;
 }

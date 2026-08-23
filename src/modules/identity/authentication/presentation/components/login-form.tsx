@@ -34,7 +34,7 @@ export function LoginForm() {
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}
@@ -45,7 +45,7 @@ export function LoginForm() {
 
       <Link
         href="/forgot-password"
-        className="text-center text-sm text-[--color-text-secondary] hover:underline"
+        className="text-center text-sm text-(--color-text-secondary) hover:underline"
       >
         ¿Olvidaste tu contraseña?
       </Link>

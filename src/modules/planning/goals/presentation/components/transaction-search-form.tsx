@@ -11,7 +11,7 @@ export function TransactionSearchForm({ defaultValue }: { defaultValue?: string 
   return (
     <form className="flex items-end gap-2" method="get">
       <div className="flex flex-1 flex-col gap-1">
-        <label htmlFor="txSearch" className="text-xs text-[--color-text-secondary]">
+        <label htmlFor="txSearch" className="text-xs text-(--color-text-secondary)">
           Buscar transacción
         </label>
         <Input

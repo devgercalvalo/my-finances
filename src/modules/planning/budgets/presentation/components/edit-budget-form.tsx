@@ -45,7 +45,7 @@ export function EditBudgetForm({
 
       <fieldset className="flex flex-col gap-1">
         <legend className="text-sm font-medium">Categorías</legend>
-        <div className="flex max-h-48 flex-col gap-1 overflow-y-auto rounded-md border border-[--color-border] p-2">
+        <div className="flex max-h-48 flex-col gap-1 overflow-y-auto rounded-md border border-(--color-border) p-2">
           {categories.map((category) => (
             <label key={category.categoryId} className="flex items-center gap-2 text-sm">
               <input
@@ -92,7 +92,7 @@ export function EditBudgetForm({
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

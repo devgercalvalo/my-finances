@@ -57,24 +57,24 @@ export default async function GoalDetailPage({
           <h1 className="text-2xl font-semibold">{goal.name}</h1>
           <GoalStatusActions goalId={goal.goalId} status={goal.status} />
         </div>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Prioridad {GOAL_PRIORITY_LABELS[goal.priority as GoalPriority]?.toLowerCase()} ·{" "}
           {GOAL_STATUS_LABELS[goal.status as GoalStatus]}
         </p>
 
-        <div className="mt-3 h-2 w-full rounded-full bg-[--color-border]">
+        <div className="mt-3 h-2 w-full rounded-full bg-(--color-border)">
           <div
-            className="h-2 rounded-full bg-[--color-positive]"
+            className="h-2 rounded-full bg-(--color-positive)"
             style={{ width: `${Math.min(100, Math.max(0, goal.progressPercentage))}%` }}
           />
         </div>
-        <p className="mt-1 text-sm text-[--color-text-secondary]">
+        <p className="mt-1 text-sm text-(--color-text-secondary)">
           {goal.progressPercentage}%
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">Acumulado</span>
+            <span className="text-xs text-(--color-text-secondary)">Acumulado</span>
             <CurrencyAmount
               amount={goal.accumulatedAmount}
               currency={goal.currencyCode}
@@ -82,7 +82,7 @@ export default async function GoalDetailPage({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">Objetivo</span>
+            <span className="text-xs text-(--color-text-secondary)">Objetivo</span>
             <CurrencyAmount
               amount={goal.targetAmount}
               currency={goal.currencyCode}
@@ -90,7 +90,7 @@ export default async function GoalDetailPage({
             />
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-[--color-text-secondary]">
+            <span className="text-xs text-(--color-text-secondary)">
               {goal.daysRemaining >= 0 ? "Faltan" : "Venció hace"}
             </span>
             <span className="text-sm">

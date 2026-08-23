@@ -20,10 +20,10 @@ export function ForgotPasswordForm() {
   if (state.message) {
     return (
       <div className="flex flex-col gap-4 text-center">
-        <p className="text-sm text-[--color-text-primary]">{state.message}</p>
+        <p className="text-sm text-(--color-text-primary)">{state.message}</p>
         <Link
           href="/login"
-          className="text-sm text-[--color-text-secondary] hover:underline"
+          className="text-sm text-(--color-text-secondary) hover:underline"
         >
           Volver a iniciar sesión
         </Link>
@@ -41,7 +41,7 @@ export function ForgotPasswordForm() {
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}
@@ -52,7 +52,7 @@ export function ForgotPasswordForm() {
 
       <Link
         href="/login"
-        className="text-center text-sm text-[--color-text-secondary] hover:underline"
+        className="text-center text-sm text-(--color-text-secondary) hover:underline"
       >
         Volver a iniciar sesión
       </Link>

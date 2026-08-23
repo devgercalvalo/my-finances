@@ -34,20 +34,20 @@ export default async function AssetDetailPage({
           <h1 className="text-2xl font-semibold">{asset.name}</h1>
           <AssetStatusActions assetId={asset.assetId} status={asset.status} />
         </div>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {ASSET_TYPE_LABELS[asset.assetType as AssetType] ?? asset.assetType} ·{" "}
           {ASSET_STATUS_LABELS[asset.status as AssetStatus] ?? asset.status}
         </p>
 
         <div className="mt-4">
-          <span className="text-sm text-[--color-text-secondary]">Valor actual</span>
+          <span className="text-sm text-(--color-text-secondary)">Valor actual</span>
           <CurrencyAmount
             amount={asset.currentValue}
             currency={asset.currencyCode}
             tone="neutral"
             className="block text-3xl"
           />
-          <span className="text-xs text-[--color-text-secondary]">
+          <span className="text-xs text-(--color-text-secondary)">
             Última valuación: {formatDate(asset.lastValuationDate)}
           </span>
         </div>

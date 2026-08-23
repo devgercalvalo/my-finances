@@ -14,7 +14,7 @@ export function CategoryTree({
 }) {
   if (nodes.length === 0) {
     return (
-      <p className="text-sm text-[--color-text-secondary]">
+      <p className="text-sm text-(--color-text-secondary)">
         No tienes categorías activas de este tipo.
         <br />
         Crea una categoría para poder clasificar tus movimientos.
@@ -52,11 +52,11 @@ function CategoryNode({
 
   return (
     <li>
-      <div className="flex items-center justify-between rounded-md px-2 py-1.5 hover:bg-[--color-surface]">
+      <div className="flex items-center justify-between rounded-md px-2 py-1.5 hover:bg-(--color-surface)">
         <span
           className={cn(
             "text-sm",
-            isInactive && "text-[--color-text-secondary] line-through",
+            isInactive && "text-(--color-text-secondary) line-through",
           )}
         >
           {node.name}
@@ -66,14 +66,14 @@ function CategoryNode({
           {!node.parentCategoryId && (
             <Link
               href={`/settings/categories/new?parentCategoryId=${node.categoryId}&categoryType=${categoryType}`}
-              className="text-[--color-text-secondary] hover:underline"
+              className="text-(--color-text-secondary) hover:underline"
             >
               + Subcategoría
             </Link>
           )}
           <Link
             href={`/settings/categories/${node.categoryId}/edit`}
-            className="text-[--color-text-secondary] hover:underline"
+            className="text-(--color-text-secondary) hover:underline"
           >
             Editar
           </Link>
@@ -82,7 +82,7 @@ function CategoryNode({
       </div>
 
       {node.children.length > 0 && (
-        <ul className="ml-4 flex flex-col gap-1 border-l border-[--color-border] pl-2">
+        <ul className="ml-4 flex flex-col gap-1 border-l border-(--color-border) pl-2">
           {node.children.map((child) => (
             <CategoryNode
               key={child.categoryId}

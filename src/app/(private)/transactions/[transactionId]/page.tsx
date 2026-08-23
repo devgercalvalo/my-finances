@@ -33,7 +33,7 @@ export default async function TransactionDetailPage({
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-semibold">{transaction.description}</h1>
-          <p className="text-sm text-[--color-text-secondary]">
+          <p className="text-sm text-(--color-text-secondary)">
             {[
               TRANSACTION_TYPE_LABELS[transaction.transactionType as TransactionType] ??
                 transaction.transactionType,
@@ -57,13 +57,13 @@ export default async function TransactionDetailPage({
       />
 
       {transaction.notes && (
-        <p className="text-sm text-[--color-text-secondary]">{transaction.notes}</p>
+        <p className="text-sm text-(--color-text-secondary)">{transaction.notes}</p>
       )}
 
       {transaction.reversedTransactionId && (
         <Link
           href={`/transactions/${transaction.reversedTransactionId}`}
-          className="text-sm text-[--color-text-secondary] hover:underline"
+          className="text-sm text-(--color-text-secondary) hover:underline"
         >
           Ver transacción original →
         </Link>
@@ -72,7 +72,7 @@ export default async function TransactionDetailPage({
       {transaction.reversalTransactionId && (
         <Link
           href={`/transactions/${transaction.reversalTransactionId}`}
-          className="text-sm text-[--color-text-secondary] hover:underline"
+          className="text-sm text-(--color-text-secondary) hover:underline"
         >
           Ver reversa →
         </Link>

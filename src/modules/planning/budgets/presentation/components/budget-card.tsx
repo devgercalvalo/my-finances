@@ -16,15 +16,15 @@ export function resolveBudgetProgressStatus(
 }
 
 const STATUS_BAR_COLOR: Record<BudgetProgressStatus, string> = {
-  normal: "bg-[--color-positive]",
-  warning: "bg-[--color-warning]",
-  exceeded: "bg-[--color-negative]",
+  normal: "bg-(--color-positive)",
+  warning: "bg-(--color-warning)",
+  exceeded: "bg-(--color-negative)",
 };
 
 const STATUS_TEXT_COLOR: Record<BudgetProgressStatus, string> = {
-  normal: "text-[--color-text-secondary]",
-  warning: "text-[--color-warning]",
-  exceeded: "text-[--color-negative]",
+  normal: "text-(--color-text-secondary)",
+  warning: "text-(--color-warning)",
+  exceeded: "text-(--color-negative)",
 };
 
 /**
@@ -41,18 +41,18 @@ export function BudgetCard({ budget }: { budget: BudgetListItem }) {
 
   return (
     <Link href={`/budgets/${budget.budgetId}`}>
-      <Card className="flex flex-col gap-2 transition-colors hover:bg-[--color-border]/20">
+      <Card className="flex flex-col gap-2 transition-colors hover:bg-(--color-border)/20">
         <div className="flex items-center justify-between">
           <span className="font-medium">{budget.name}</span>
           {progressStatus === "exceeded" && (
-            <span className="text-xs font-medium text-[--color-negative]">Excedido</span>
+            <span className="text-xs font-medium text-(--color-negative)">Excedido</span>
           )}
         </div>
         {categoryNames && (
-          <span className="text-xs text-[--color-text-secondary]">{categoryNames}</span>
+          <span className="text-xs text-(--color-text-secondary)">{categoryNames}</span>
         )}
 
-        <div className="h-2 w-full rounded-full bg-[--color-border]">
+        <div className="h-2 w-full rounded-full bg-(--color-border)">
           <div
             className={`h-2 rounded-full ${STATUS_BAR_COLOR[progressStatus]}`}
             style={{ width: `${Math.min(100, Math.max(0, budget.consumedPercentage))}%` }}
@@ -63,7 +63,7 @@ export function BudgetCard({ budget }: { budget: BudgetListItem }) {
           <span className={STATUS_TEXT_COLOR[progressStatus]}>
             {budget.consumedPercentage}%
           </span>
-          <span className="text-[--color-text-secondary]">
+          <span className="text-(--color-text-secondary)">
             <CurrencyAmount
               amount={budget.consumedAmount}
               currency={budget.currencyCode}

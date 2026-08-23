@@ -32,25 +32,25 @@ export function EditCategoryForm({ category }: { category: CategoryDetail }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="icon" className="text-sm font-medium">
-          Ícono <span className="text-[--color-text-secondary]">(opcional)</span>
+          Ícono <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="icon" name="icon" defaultValue={category.icon ?? ""} />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor="color" className="text-sm font-medium">
-          Color <span className="text-[--color-text-secondary]">(opcional)</span>
+          Color <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="color" name="color" defaultValue={category.color ?? ""} />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}
       {state.success && (
-        <p className="text-sm text-[--color-positive]">Cambios guardados.</p>
+        <p className="text-sm text-(--color-positive)">Cambios guardados.</p>
       )}
 
       <Button type="submit" disabled={isPending}>

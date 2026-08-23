@@ -15,9 +15,9 @@ function resolveStatus(
 }
 
 const BAR_COLOR: Record<ProgressStatus, string> = {
-  normal: "bg-[--color-positive]",
-  warning: "bg-[--color-warning]",
-  exceeded: "bg-[--color-negative]",
+  normal: "bg-(--color-positive)",
+  warning: "bg-(--color-warning)",
+  exceeded: "bg-(--color-negative)",
 };
 
 /**
@@ -30,18 +30,18 @@ export function BudgetsSection({ budgets }: { budgets: BudgetListItem[] }) {
   return (
     <Card>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-sm font-medium text-[--color-text-secondary]">
+        <h2 className="text-sm font-medium text-(--color-text-secondary)">
           Presupuestos
         </h2>
         <Link
           href="/budgets"
-          className="text-xs text-[--color-text-secondary] hover:underline"
+          className="text-xs text-(--color-text-secondary) hover:underline"
         >
           Ver todo →
         </Link>
       </div>
       {budgets.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no tienes presupuestos. Crea uno para dar seguimiento a tus categorías de
           gasto más importantes.
         </p>
@@ -74,7 +74,7 @@ export function BudgetsSection({ budgets }: { budgets: BudgetListItem[] }) {
                       />
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-[--color-border]">
+                  <div className="h-1.5 w-full rounded-full bg-(--color-border)">
                     <div
                       className={`h-1.5 rounded-full ${BAR_COLOR[status]}`}
                       style={{
@@ -82,7 +82,7 @@ export function BudgetsSection({ budgets }: { budgets: BudgetListItem[] }) {
                       }}
                     />
                   </div>
-                  <span className="text-xs text-[--color-text-secondary]">
+                  <span className="text-xs text-(--color-text-secondary)">
                     {budget.consumedPercentage}%
                     {status === "exceeded" ? " · Excedido" : ""}
                   </span>

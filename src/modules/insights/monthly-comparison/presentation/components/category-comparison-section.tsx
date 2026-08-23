@@ -16,11 +16,11 @@ export function CategoryComparisonSection({
 }) {
   return (
     <Card>
-      <h2 className="mb-3 text-sm font-medium text-[--color-text-secondary]">
+      <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Categorías con mayor variación
       </h2>
       {categories.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no tienes gastos categorizados en ninguno de los dos meses.
         </p>
       ) : (
@@ -37,7 +37,7 @@ export function CategoryComparisonSection({
                   currency={currency}
                   tone="neutral"
                 />
-                <span className="text-[--color-text-secondary]">→</span>
+                <span className="text-(--color-text-secondary)">→</span>
                 <CurrencyAmount
                   amount={category.current}
                   currency={currency}

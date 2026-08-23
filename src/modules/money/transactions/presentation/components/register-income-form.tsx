@@ -41,7 +41,7 @@ export function RegisterIncomeForm({
           name="accountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una cuenta
@@ -56,13 +56,13 @@ export function RegisterIncomeForm({
 
       <div className="flex flex-col gap-1">
         <label htmlFor="categoryId" className="text-sm font-medium">
-          Categoría <span className="text-[--color-text-secondary]">(opcional)</span>
+          Categoría <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <select
           id="categoryId"
           name="categoryId"
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="">Sin categoría</option>
           {categories.map((category) => (
@@ -114,7 +114,7 @@ export function RegisterIncomeForm({
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

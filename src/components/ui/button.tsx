@@ -8,11 +8,11 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[--color-primary] text-[--color-primary-foreground] hover:opacity-90",
+          "bg-(--color-primary) text-(--color-primary-foreground) hover:opacity-90",
         secondary:
-          "bg-[--color-surface] text-[--color-text-primary] border border-[--color-border] hover:bg-[--color-border]/30",
-        ghost: "hover:bg-[--color-border]/30 text-[--color-text-primary]",
-        destructive: "bg-[--color-negative] text-white hover:opacity-90",
+          "bg-(--color-surface) text-(--color-text-primary) border border-(--color-border) hover:bg-(--color-border)/30",
+        ghost: "hover:bg-(--color-border)/30 text-(--color-text-primary)",
+        destructive: "bg-(--color-negative) text-white hover:opacity-90",
       },
       size: {
         default: "h-10 px-4 py-2",

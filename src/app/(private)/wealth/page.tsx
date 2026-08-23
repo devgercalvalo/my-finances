@@ -24,7 +24,7 @@ export default async function WealthPage() {
       <h1 className="text-2xl font-semibold">Patrimonio</h1>
 
       <Card>
-        <span className="text-sm text-[--color-text-secondary]">Patrimonio neto</span>
+        <span className="text-sm text-(--color-text-secondary)">Patrimonio neto</span>
         <CurrencyAmount
           amount={netWorth.netWorth}
           currency={netWorth.currency}
@@ -34,7 +34,7 @@ export default async function WealthPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Card className="flex flex-col gap-2">
-          <span className="text-sm text-[--color-text-secondary]">Activos</span>
+          <span className="text-sm text-(--color-text-secondary)">Activos</span>
           <CurrencyAmount
             amount={netWorth.assetsValue}
             currency={netWorth.currency}
@@ -43,14 +43,14 @@ export default async function WealthPage() {
           />
           <Link
             href="/wealth/assets"
-            className="text-sm text-[--color-primary] hover:underline"
+            className="text-sm text-(--color-primary) hover:underline"
           >
             Ver detalle →
           </Link>
         </Card>
 
         <Card className="flex flex-col gap-2">
-          <span className="text-sm text-[--color-text-secondary]">Deudas</span>
+          <span className="text-sm text-(--color-text-secondary)">Deudas</span>
           <CurrencyAmount
             amount={totalDebt.toDecimalString()}
             currency={netWorth.currency}
@@ -59,7 +59,7 @@ export default async function WealthPage() {
           />
           <Link
             href="/wealth/liabilities"
-            className="text-sm text-[--color-primary] hover:underline"
+            className="text-sm text-(--color-primary) hover:underline"
           >
             Ver detalle →
           </Link>

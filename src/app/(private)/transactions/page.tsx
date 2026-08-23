@@ -91,7 +91,7 @@ export default async function TransactionsPage({
       />
 
       {result.data.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {hasFilters ? (
             <>
               No encontramos movimientos con estos filtros.
@@ -109,7 +109,7 @@ export default async function TransactionsPage({
         </p>
       ) : (
         <>
-          <div className="rounded-lg border border-[--color-border]">
+          <div className="rounded-lg border border-(--color-border)">
             {result.data.map((transaction) => (
               <TransactionRow key={transaction.transactionId} transaction={transaction} />
             ))}
@@ -120,18 +120,18 @@ export default async function TransactionsPage({
               {result.page > 1 && (
                 <Link
                   href={buildPageHref(filters, result.page - 1)}
-                  className="text-[--color-text-secondary] hover:underline"
+                  className="text-(--color-text-secondary) hover:underline"
                 >
                   « Anterior
                 </Link>
               )}
-              <span className="text-[--color-text-secondary]">
+              <span className="text-(--color-text-secondary)">
                 Página {result.page} de {totalPages}
               </span>
               {result.page < totalPages && (
                 <Link
                   href={buildPageHref(filters, result.page + 1)}
-                  className="text-[--color-text-secondary] hover:underline"
+                  className="text-(--color-text-secondary) hover:underline"
                 >
                   Siguiente »
                 </Link>

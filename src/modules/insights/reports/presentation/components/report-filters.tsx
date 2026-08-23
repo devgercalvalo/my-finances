@@ -52,7 +52,7 @@ export function ReportFilters({
         <div className="flex flex-col gap-1">
           <label
             htmlFor="from"
-            className="text-xs font-medium text-[--color-text-secondary]"
+            className="text-xs font-medium text-(--color-text-secondary)"
           >
             Desde
           </label>
@@ -62,7 +62,7 @@ export function ReportFilters({
         <div className="flex flex-col gap-1">
           <label
             htmlFor="to"
-            className="text-xs font-medium text-[--color-text-secondary]"
+            className="text-xs font-medium text-(--color-text-secondary)"
           >
             Hasta
           </label>
@@ -72,7 +72,7 @@ export function ReportFilters({
         <div className="flex flex-col gap-1">
           <label
             htmlFor="accountId"
-            className="text-xs font-medium text-[--color-text-secondary]"
+            className="text-xs font-medium text-(--color-text-secondary)"
           >
             Cuenta
           </label>
@@ -80,7 +80,7 @@ export function ReportFilters({
             id="accountId"
             name="accountId"
             defaultValue={values.accountId ?? ""}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="">Todas</option>
             {accounts.map((account) => (
@@ -94,7 +94,7 @@ export function ReportFilters({
         <div className="flex flex-col gap-1">
           <label
             htmlFor="categoryId"
-            className="text-xs font-medium text-[--color-text-secondary]"
+            className="text-xs font-medium text-(--color-text-secondary)"
           >
             Categoría
           </label>
@@ -102,7 +102,7 @@ export function ReportFilters({
             id="categoryId"
             name="categoryId"
             defaultValue={values.categoryId ?? ""}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="">Todas</option>
             {categories.map((category) => (
@@ -116,7 +116,7 @@ export function ReportFilters({
         <div className="flex flex-col gap-1">
           <label
             htmlFor="transactionType"
-            className="text-xs font-medium text-[--color-text-secondary]"
+            className="text-xs font-medium text-(--color-text-secondary)"
           >
             Tipo
           </label>
@@ -124,7 +124,7 @@ export function ReportFilters({
             id="transactionType"
             name="transactionType"
             defaultValue={values.transactionType ?? ""}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="">Todos</option>
             {TRANSACTION_TYPES.map((type) => (

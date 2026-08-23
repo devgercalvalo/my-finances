@@ -22,7 +22,7 @@ export function TransactionMovementsList({
       {movements.map((movement) => (
         <li
           key={movement.movementId}
-          className="flex items-center justify-between rounded-md border border-[--color-border] px-3 py-2"
+          className="flex items-center justify-between rounded-md border border-(--color-border) px-3 py-2"
         >
           <span className="text-sm">{movement.accountName}</span>
           <CurrencyAmount

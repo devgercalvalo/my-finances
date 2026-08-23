@@ -13,12 +13,12 @@ import type { FinancialState } from "../../application/get-monthly-dashboard";
 export function FinancialStateSection({ state }: { state: FinancialState }) {
   return (
     <Card>
-      <h2 className="mb-3 text-sm font-medium text-[--color-text-secondary]">
+      <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Estado financiero
       </h2>
       <div className="grid grid-cols-3 gap-4">
         <div className="flex flex-col gap-1">
-          <span className="text-xs text-[--color-text-secondary]">
+          <span className="text-xs text-(--color-text-secondary)">
             Balance disponible
           </span>
           <CurrencyAmount
@@ -28,7 +28,7 @@ export function FinancialStateSection({ state }: { state: FinancialState }) {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-xs text-[--color-text-secondary]">Patrimonio</span>
+          <span className="text-xs text-(--color-text-secondary)">Patrimonio</span>
           <CurrencyAmount
             amount={state.netWorth}
             currency={state.currency}
@@ -36,7 +36,7 @@ export function FinancialStateSection({ state }: { state: FinancialState }) {
           />
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-xs text-[--color-text-secondary]">Deuda</span>
+          <span className="text-xs text-(--color-text-secondary)">Deuda</span>
           <CurrencyAmount
             amount={state.debt}
             currency={state.currency}

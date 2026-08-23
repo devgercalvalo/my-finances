@@ -46,14 +46,14 @@ export function CreateCategoryForm({
             {/* Un <select disabled> no se envía con el formulario; se fija
                 el valor mediante un input oculto y se muestra de solo lectura. */}
             <input type="hidden" name="categoryType" value={defaultCategoryType ?? ""} />
-            <div className="flex h-10 items-center rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-secondary]">
+            <div className="flex h-10 items-center rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-secondary)">
               {defaultCategoryType
                 ? CATEGORY_TYPE_LABELS[
                     defaultCategoryType as (typeof CATEGORY_TYPES)[number]
                   ]
                 : ""}
             </div>
-            <span className="text-xs text-[--color-text-secondary]">
+            <span className="text-xs text-(--color-text-secondary)">
               Heredado de la categoría padre.
             </span>
           </>
@@ -63,7 +63,7 @@ export function CreateCategoryForm({
             name="categoryType"
             required
             defaultValue={defaultCategoryType ?? ""}
-            className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+            className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
           >
             <option value="" disabled>
               Selecciona un tipo
@@ -79,20 +79,20 @@ export function CreateCategoryForm({
 
       <div className="flex flex-col gap-1">
         <label htmlFor="icon" className="text-sm font-medium">
-          Ícono <span className="text-[--color-text-secondary]">(opcional)</span>
+          Ícono <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="icon" name="icon" />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor="color" className="text-sm font-medium">
-          Color <span className="text-[--color-text-secondary]">(opcional)</span>
+          Color <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="color" name="color" placeholder="#E07A5F" />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

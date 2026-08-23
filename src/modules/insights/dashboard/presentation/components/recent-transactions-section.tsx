@@ -18,18 +18,18 @@ export function RecentTransactionsSection({
   return (
     <Card>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-sm font-medium text-[--color-text-secondary]">
+        <h2 className="text-sm font-medium text-(--color-text-secondary)">
           Últimos movimientos
         </h2>
         <Link
           href="/transactions"
-          className="text-xs text-[--color-text-secondary] hover:underline"
+          className="text-xs text-(--color-text-secondary) hover:underline"
         >
           Ver todo →
         </Link>
       </div>
       {transactions.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no has registrado movimientos. Registra tu primer ingreso o gasto para
           comenzar a ver tu historial financiero.
         </p>
@@ -50,11 +50,11 @@ export function RecentTransactionsSection({
               <li key={transaction.transactionId}>
                 <Link
                   href={`/transactions/${transaction.transactionId}`}
-                  className="flex items-center justify-between rounded-md px-1 py-1.5 text-sm transition-colors hover:bg-[--color-border]/20"
+                  className="flex items-center justify-between rounded-md px-1 py-1.5 text-sm transition-colors hover:bg-(--color-border)/20"
                 >
                   <span className="flex flex-col">
                     <span>{transaction.description}</span>
-                    <span className="text-xs text-[--color-text-secondary]">
+                    <span className="text-xs text-(--color-text-secondary)">
                       {accountsLabel}
                     </span>
                   </span>

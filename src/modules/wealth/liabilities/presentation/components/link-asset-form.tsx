@@ -23,14 +23,14 @@ export function LinkAssetForm({
   return (
     <form action={formAction} className="flex items-end gap-2">
       <div className="flex flex-col gap-1">
-        <label htmlFor="assetId" className="text-xs text-[--color-text-secondary]">
+        <label htmlFor="assetId" className="text-xs text-(--color-text-secondary)">
           Activo relacionado
         </label>
         <select
           id="assetId"
           name="assetId"
           defaultValue={currentAssetId ?? ""}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona un activo
@@ -46,7 +46,7 @@ export function LinkAssetForm({
         {isPending ? "Guardando…" : "Asociar"}
       </Button>
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

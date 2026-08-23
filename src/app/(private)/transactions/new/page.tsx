@@ -21,7 +21,7 @@ export default function NewTransactionPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {OPTIONS.map((option) => (
           <Link key={option.href} href={option.href}>
-            <Card className="transition-colors hover:bg-[--color-border]/20">
+            <Card className="transition-colors hover:bg-(--color-border)/20">
               <span className="font-medium">{option.label}</span>
             </Card>
           </Link>

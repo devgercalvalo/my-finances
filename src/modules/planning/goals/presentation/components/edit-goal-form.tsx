@@ -63,7 +63,7 @@ export function EditGoalForm({ goal }: { goal: GoalDetail }) {
           id="priority"
           name="priority"
           defaultValue={goal.priority}
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           {GOAL_PRIORITIES.map((priority) => (
             <option key={priority} value={priority}>
@@ -75,7 +75,7 @@ export function EditGoalForm({ goal }: { goal: GoalDetail }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="description" className="text-sm font-medium">
-          Descripción <span className="text-[--color-text-secondary]">(opcional)</span>
+          Descripción <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input
           id="description"
@@ -85,7 +85,7 @@ export function EditGoalForm({ goal }: { goal: GoalDetail }) {
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

@@ -15,16 +15,16 @@ export function GoalsSection({ goals }: { goals: GoalListItem[] }) {
   return (
     <Card>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-sm font-medium text-[--color-text-secondary]">Metas</h2>
+        <h2 className="text-sm font-medium text-(--color-text-secondary)">Metas</h2>
         <Link
           href="/goals"
-          className="text-xs text-[--color-text-secondary] hover:underline"
+          className="text-xs text-(--color-text-secondary) hover:underline"
         >
           Ver todas →
         </Link>
       </div>
       {visibleGoals.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Aún no tienes metas financieras. Crea una para empezar a dar seguimiento a un
           objetivo, como un fondo de emergencia o un viaje.
         </p>
@@ -49,15 +49,15 @@ export function GoalsSection({ goals }: { goals: GoalListItem[] }) {
                     />
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-[--color-border]">
+                <div className="h-1.5 w-full rounded-full bg-(--color-border)">
                   <div
-                    className="h-1.5 rounded-full bg-[--color-positive]"
+                    className="h-1.5 rounded-full bg-(--color-positive)"
                     style={{
                       width: `${Math.min(100, Math.max(0, goal.progressPercentage))}%`,
                     }}
                   />
                 </div>
-                <span className="text-xs text-[--color-text-secondary]">
+                <span className="text-xs text-(--color-text-secondary)">
                   {goal.progressPercentage}%
                 </span>
               </Link>

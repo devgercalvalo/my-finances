@@ -27,7 +27,7 @@ export function DuplicateBudgetForm({ budgetId }: { budgetId: string }) {
       <div className="flex flex-col gap-1">
         <label
           htmlFor="duplicate-period"
-          className="text-xs text-[--color-text-secondary]"
+          className="text-xs text-(--color-text-secondary)"
         >
           Duplicar para
         </label>
@@ -43,7 +43,7 @@ export function DuplicateBudgetForm({ budgetId }: { budgetId: string }) {
         {isPending ? "Duplicando…" : "Duplicar"}
       </Button>
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

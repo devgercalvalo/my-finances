@@ -41,7 +41,7 @@ export function RegisterCreditCardPaymentForm({
           name="sourceAccountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una cuenta
@@ -63,7 +63,7 @@ export function RegisterCreditCardPaymentForm({
           name="creditCardAccountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una tarjeta
@@ -117,7 +117,7 @@ export function RegisterCreditCardPaymentForm({
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

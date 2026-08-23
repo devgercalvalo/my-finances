@@ -38,9 +38,9 @@ export function CreateBudgetForm({ categories }: { categories: FlatCategoryOptio
 
       <fieldset className="flex flex-col gap-1">
         <legend className="text-sm font-medium">Categorías</legend>
-        <div className="flex max-h-48 flex-col gap-1 overflow-y-auto rounded-md border border-[--color-border] p-2">
+        <div className="flex max-h-48 flex-col gap-1 overflow-y-auto rounded-md border border-(--color-border) p-2">
           {categories.length === 0 ? (
-            <p className="text-sm text-[--color-text-secondary]">
+            <p className="text-sm text-(--color-text-secondary)">
               No tienes categorías de gasto activas todavía.
             </p>
           ) : (
@@ -99,7 +99,7 @@ export function CreateBudgetForm({ categories }: { categories: FlatCategoryOptio
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

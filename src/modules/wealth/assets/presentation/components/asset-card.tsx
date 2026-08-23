@@ -8,9 +8,9 @@ import type { AssetListItem } from "../../application/list-assets";
 export function AssetCard({ asset }: { asset: AssetListItem }) {
   return (
     <Link href={`/wealth/assets/${asset.assetId}`}>
-      <Card className="flex flex-col gap-1 transition-colors hover:bg-[--color-border]/20">
+      <Card className="flex flex-col gap-1 transition-colors hover:bg-(--color-border)/20">
         <span className="font-medium">{asset.name}</span>
-        <span className="text-xs text-[--color-text-secondary]">
+        <span className="text-xs text-(--color-text-secondary)">
           {ASSET_TYPE_LABELS[asset.assetType as AssetType] ?? asset.assetType}
         </span>
         <CurrencyAmount

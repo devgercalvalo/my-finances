@@ -13,7 +13,7 @@ export function ContributionsList({
 }) {
   if (contributions.length === 0) {
     return (
-      <p className="text-sm text-[--color-text-secondary]">
+      <p className="text-sm text-(--color-text-secondary)">
         Todavía no has registrado aportaciones para esta meta. Vincula una transacción
         para comenzar a ver tu avance.
       </p>
@@ -26,11 +26,11 @@ export function ContributionsList({
         <li key={contribution.contributionId}>
           <Link
             href={`/transactions/${contribution.transactionId}`}
-            className="flex items-center justify-between rounded-md px-1 py-1.5 text-sm transition-colors hover:bg-[--color-border]/20"
+            className="flex items-center justify-between rounded-md px-1 py-1.5 text-sm transition-colors hover:bg-(--color-border)/20"
           >
             <span className="flex flex-col">
               <span>{contribution.transactionDescription ?? "Transacción"}</span>
-              <span className="text-xs text-[--color-text-secondary]">
+              <span className="text-xs text-(--color-text-secondary)">
                 {formatDate(contribution.contributionDate)}
               </span>
             </span>

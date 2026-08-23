@@ -22,12 +22,12 @@ export function DropdownMenu({
     <details className={cn("group relative isolate z-20 inline-block", className)}>
       <summary
         className={cn(
-          "inline-flex h-8 cursor-pointer list-none items-center justify-center rounded-md px-3 text-xs font-medium text-[--color-text-primary] transition-colors hover:bg-[--color-border]/30 [&::-webkit-details-marker]:hidden",
+          "inline-flex h-8 cursor-pointer list-none items-center justify-center rounded-md px-3 text-xs font-medium text-(--color-text-primary) transition-colors hover:bg-(--color-border)/30 [&::-webkit-details-marker]:hidden",
         )}
       >
         {label}
       </summary>
-      <div className="absolute top-full right-0 z-50 mt-1 min-w-40 rounded-md border border-[--color-border] bg-[--color-surface] p-1 shadow-md">
+      <div className="absolute top-full right-0 z-50 mt-1 min-w-40 rounded-md border border-(--color-border) bg-(--color-surface) p-1 shadow-md">
         {children}
       </div>
     </details>
@@ -41,7 +41,7 @@ export function DropdownMenuItem({
   return (
     <Link
       className={cn(
-        "block rounded px-3 py-2 text-sm text-[--color-text-primary] hover:bg-[--color-border]/30",
+        "block rounded px-3 py-2 text-sm text-(--color-text-primary) hover:bg-(--color-border)/30",
         className,
       )}
       {...props}

@@ -27,7 +27,7 @@ export default async function DashboardPage() {
     return (
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-semibold">Bienvenido</h1>
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           Comienza agregando tu primera cuenta para empezar a controlar tus finanzas.
         </p>
         <Link href="/accounts/new" className={cn(buttonVariants(), "w-fit")}>

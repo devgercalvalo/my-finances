@@ -102,6 +102,7 @@ Fases 1 a 4 del roadmap (`docs/00-product/roadmap.md`) completas en todo lo que 
 | Dashboard                | Insights        | `/dashboard`                                    | Resumen del mes, estado financiero, cuentas, gastos por categoría, presupuestos, metas y últimos movimientos en una sola pantalla.         |
 | Reports                  | Insights        | `/reports`                                      | Igual que el Dashboard pero para cualquier rango de fechas: resumen, gastos por categoría (subcategorías expandibles) y exportación a CSV. |
 | Comparativo mensual      | Insights        | `/monthly-comparison`                           | Ingresos/gastos/ahorro y categorías del mes vs. el mes anterior, con variación porcentual ("sin dato" cuando no hay base de comparación).  |
+| Tendencias               | Insights        | `/trends`                                       | Ingresos/gastos/ahorro de 6/12/24 meses consecutivos, en barras y tabla.                                                                   |
 | Budgets                  | Planning        | `/budgets`                                      | Presupuestos mensuales por categoría con consumo calculado en tiempo real.                                                                 |
 | Goals                    | Planning        | `/goals`                                        | Metas financieras con aportaciones vinculadas a transacciones reales (nunca montos sueltos).                                               |
 | Assets                   | Wealth          | `/wealth/assets`                                | Activos con historial de valuaciones (el valor vigente es siempre la más reciente).                                                        |
@@ -110,6 +111,6 @@ Fases 1 a 4 del roadmap (`docs/00-product/roadmap.md`) completas en todo lo que 
 
 Cada módulo tiene pruebas de integración reales contra Postgres/Supabase local (ver `pnpm test`) y fue verificado con Playwright de punta a punta durante su desarrollo. El detalle completo de cada incremento, las decisiones tomadas y los pendientes conocidos viven en [`CHANGELOG.md`](./CHANGELOG.md).
 
-Pendiente (sin documentación de feature todavía, por lo que construirlas requeriría primero escribir esa documentación): el resto de la Fase 2 del roadmap más allá de Budgets/Goals/Reports/Comparativo mensual (tendencias, alertas, salud financiera), y Fases 5-6 (Automation, Intelligence).
+Pendiente (sin documentación de feature todavía, por lo que construirlas requeriría primero escribir esa documentación): el resto de la Fase 2 del roadmap más allá de Budgets/Goals/Reports/Comparativo mensual/Tendencias (alertas, salud financiera), y Fases 5-6 (Automation, Intelligence).
 
 > Nota para quien retome este proyecto: Next.js 16 deprecó `middleware.ts` en favor de `src/proxy.ts` (misma función). Si necesitas tocar la lógica de protección de rutas, está ahí. Más gotchas del proyecto en [`AGENTS.md`](./AGENTS.md).

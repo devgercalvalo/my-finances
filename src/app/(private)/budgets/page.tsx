@@ -32,7 +32,7 @@ export default async function BudgetsPage({
 
       <form className="flex items-end gap-2" method="get">
         <div className="flex flex-col gap-1">
-          <label htmlFor="period" className="text-xs text-[--color-text-secondary]">
+          <label htmlFor="period" className="text-xs text-(--color-text-secondary)">
             Periodo
           </label>
           <Input id="period" name="period" type="month" defaultValue={period} />
@@ -43,7 +43,7 @@ export default async function BudgetsPage({
       </form>
 
       {budgets.length === 0 ? (
-        <p className="text-sm text-[--color-text-secondary]">
+        <p className="text-sm text-(--color-text-secondary)">
           {period === currentPeriod() ? (
             <>
               Aún no tienes presupuestos.

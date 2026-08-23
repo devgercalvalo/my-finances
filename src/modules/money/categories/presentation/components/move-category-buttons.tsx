@@ -25,7 +25,7 @@ export function MoveCategoryButtons({
           disabled={!canMoveUp}
           aria-label="Subir"
           title="Subir"
-          className="rounded px-1 text-[--color-text-secondary] hover:bg-[--color-border]/30 disabled:cursor-not-allowed disabled:opacity-30"
+          className="rounded px-1 text-(--color-text-secondary) hover:bg-(--color-border)/30 disabled:cursor-not-allowed disabled:opacity-30"
         >
           ↑
         </button>
@@ -36,7 +36,7 @@ export function MoveCategoryButtons({
           disabled={!canMoveDown}
           aria-label="Bajar"
           title="Bajar"
-          className="rounded px-1 text-[--color-text-secondary] hover:bg-[--color-border]/30 disabled:cursor-not-allowed disabled:opacity-30"
+          className="rounded px-1 text-(--color-text-secondary) hover:bg-(--color-border)/30 disabled:cursor-not-allowed disabled:opacity-30"
         >
           ↓
         </button>

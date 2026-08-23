@@ -57,7 +57,7 @@ export function RegisterValuationForm({ assetId }: { assetId: string }) {
           id="source"
           name="source"
           defaultValue="MARKET"
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           {VALUATION_SOURCES.map((source) => (
             <option key={source} value={source}>
@@ -69,13 +69,13 @@ export function RegisterValuationForm({ assetId }: { assetId: string }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="notes" className="text-sm font-medium">
-          Notas <span className="text-[--color-text-secondary]">(opcional)</span>
+          Notas <span className="text-(--color-text-secondary)">(opcional)</span>
         </label>
         <Input id="notes" name="notes" />
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

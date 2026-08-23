@@ -25,7 +25,7 @@ export function RegisterAdjustmentForm({ accounts }: { accounts: AccountOption[]
 
   return (
     <form action={formAction} className="flex max-w-md flex-col gap-4" noValidate>
-      <p className="text-sm text-[--color-text-secondary]">
+      <p className="text-sm text-(--color-text-secondary)">
         Usa este formulario para capturar el saldo inicial de una cuenta o corregir una
         discrepancia excepcional.
       </p>
@@ -39,7 +39,7 @@ export function RegisterAdjustmentForm({ accounts }: { accounts: AccountOption[]
           name="accountId"
           required
           defaultValue=""
-          className="h-10 rounded-md border border-[--color-border] bg-[--color-surface] px-3 text-sm text-[--color-text-primary]"
+          className="h-10 rounded-md border border-(--color-border) bg-(--color-surface) px-3 text-sm text-(--color-text-primary)"
         >
           <option value="" disabled>
             Selecciona una cuenta
@@ -55,7 +55,7 @@ export function RegisterAdjustmentForm({ accounts }: { accounts: AccountOption[]
       <div className="flex flex-col gap-1">
         <label htmlFor="amount" className="text-sm font-medium">
           Monto{" "}
-          <span className="text-[--color-text-secondary]">(puede ser negativo)</span>
+          <span className="text-(--color-text-secondary)">(puede ser negativo)</span>
         </label>
         <Input
           id="amount"
@@ -94,7 +94,7 @@ export function RegisterAdjustmentForm({ accounts }: { accounts: AccountOption[]
       </div>
 
       {state.error && (
-        <p role="alert" className="text-sm text-[--color-negative]">
+        <p role="alert" className="text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}

@@ -31,7 +31,7 @@ export function ReverseTransactionButton({ transactionId }: { transactionId: str
       }}
     >
       {state.error && (
-        <p role="alert" className="mb-2 text-sm text-[--color-negative]">
+        <p role="alert" className="mb-2 text-sm text-(--color-negative)">
           {state.error}
         </p>
       )}
