@@ -2,6 +2,8 @@
 
 Aplicación web de finanzas personales. Ayuda a entender, en menos de un minuto, cómo están tus finanzas este mes y qué puedes mejorar.
 
+¿Buscas cómo **usar** la aplicación (qué hace cada pantalla, cómo registrar un movimiento, etc.)? Ve al [**Manual de Usuario**](./MANUAL-DE-USUARIO.md). Este README es la puesta en marcha técnica del proyecto.
+
 La documentación completa del producto, dominio, arquitectura y features vive en [`docs/`](./docs) y es la fuente de verdad del proyecto. Antes de modificar código, revisa `docs/00-product/` a `docs/06-ideas/`.
 
 ## Stack
