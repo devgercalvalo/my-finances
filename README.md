@@ -93,21 +93,22 @@ No hay pantalla de registro público — crea tu primer usuario vía Supabase St
 
 Fases 1 a 4 del roadmap (`docs/00-product/roadmap.md`) completas en todo lo que tiene documentación de feature propia (`docs/03-features/`):
 
-| Módulo                   | Bounded Context | Rutas                                           | Qué hace                                                                                                                           |
-| ------------------------ | --------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Authentication           | Identity        | `/login`, `/forgot-password`, `/reset-password` | Login, logout, recuperación de contraseña, protección de rutas privadas (`src/proxy.ts`).                                          |
-| Accounts                 | Money           | `/accounts`                                     | Cuentas (incluyendo tarjetas de crédito como `account_type=CREDIT_CARD`, ADR-001); saldo siempre derivado, nunca almacenado.       |
-| Categories               | Money           | `/settings/categories`                          | Árbol de 2 niveles, crear/editar/desactivar, reordenar con flechas.                                                                |
-| Transactions + Movements | Money           | `/transactions`                                 | El motor del sistema (ADR-002): ingresos, gastos, transferencias, pagos de tarjeta, ajustes y reversas — todo atómico.             |
-| Dashboard                | Insights        | `/dashboard`                                    | Resumen del mes, estado financiero, cuentas, gastos por categoría, presupuestos, metas y últimos movimientos en una sola pantalla. |
-| Budgets                  | Planning        | `/budgets`                                      | Presupuestos mensuales por categoría con consumo calculado en tiempo real.                                                         |
-| Goals                    | Planning        | `/goals`                                        | Metas financieras con aportaciones vinculadas a transacciones reales (nunca montos sueltos).                                       |
-| Assets                   | Wealth          | `/wealth/assets`                                | Activos con historial de valuaciones (el valor vigente es siempre la más reciente).                                                |
-| Liabilities              | Wealth          | `/wealth/liabilities`                           | Pasivos (hipotecas, préstamos) con historial de saldo; las tarjetas de crédito nunca se duplican aquí.                             |
-| Net Worth                | Wealth          | `/wealth`                                       | Patrimonio neto consolidado (Money + Assets + Liabilities) — el mismo cálculo que consume el Dashboard.                            |
+| Módulo                   | Bounded Context | Rutas                                           | Qué hace                                                                                                                                   |
+| ------------------------ | --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Authentication           | Identity        | `/login`, `/forgot-password`, `/reset-password` | Login, logout, recuperación de contraseña, protección de rutas privadas (`src/proxy.ts`).                                                  |
+| Accounts                 | Money           | `/accounts`                                     | Cuentas (incluyendo tarjetas de crédito como `account_type=CREDIT_CARD`, ADR-001); saldo siempre derivado, nunca almacenado.               |
+| Categories               | Money           | `/settings/categories`                          | Árbol de 2 niveles, crear/editar/desactivar, reordenar con flechas.                                                                        |
+| Transactions + Movements | Money           | `/transactions`                                 | El motor del sistema (ADR-002): ingresos, gastos, transferencias, pagos de tarjeta, ajustes y reversas — todo atómico.                     |
+| Dashboard                | Insights        | `/dashboard`                                    | Resumen del mes, estado financiero, cuentas, gastos por categoría, presupuestos, metas y últimos movimientos en una sola pantalla.         |
+| Reports                  | Insights        | `/reports`                                      | Igual que el Dashboard pero para cualquier rango de fechas: resumen, gastos por categoría (subcategorías expandibles) y exportación a CSV. |
+| Budgets                  | Planning        | `/budgets`                                      | Presupuestos mensuales por categoría con consumo calculado en tiempo real.                                                                 |
+| Goals                    | Planning        | `/goals`                                        | Metas financieras con aportaciones vinculadas a transacciones reales (nunca montos sueltos).                                               |
+| Assets                   | Wealth          | `/wealth/assets`                                | Activos con historial de valuaciones (el valor vigente es siempre la más reciente).                                                        |
+| Liabilities              | Wealth          | `/wealth/liabilities`                           | Pasivos (hipotecas, préstamos) con historial de saldo; las tarjetas de crédito nunca se duplican aquí.                                     |
+| Net Worth                | Wealth          | `/wealth`                                       | Patrimonio neto consolidado (Money + Assets + Liabilities) — el mismo cálculo que consume el Dashboard.                                    |
 
 Cada módulo tiene pruebas de integración reales contra Postgres/Supabase local (ver `pnpm test`) y fue verificado con Playwright de punta a punta durante su desarrollo. El detalle completo de cada incremento, las decisiones tomadas y los pendientes conocidos viven en [`CHANGELOG.md`](./CHANGELOG.md).
 
-Pendiente (sin documentación de feature todavía, por lo que construirlas requeriría primero escribir esa documentación): Fase 2 del roadmap más allá de Budgets/Goals (comparativos, tendencias, alertas), y Fases 5-6 (Automation, Intelligence).
+Pendiente (sin documentación de feature todavía, por lo que construirlas requeriría primero escribir esa documentación): el resto de la Fase 2 del roadmap más allá de Budgets/Goals/Reports (comparativos, tendencias, alertas), y Fases 5-6 (Automation, Intelligence).
 
 > Nota para quien retome este proyecto: Next.js 16 deprecó `middleware.ts` en favor de `src/proxy.ts` (misma función). Si necesitas tocar la lógica de protección de rutas, está ahí. Más gotchas del proyecto en [`AGENTS.md`](./AGENTS.md).
