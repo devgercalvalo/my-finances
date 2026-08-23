@@ -23,6 +23,13 @@ export function normalizePeriod(period: string | undefined | null): string {
   return currentPeriod();
 }
 
+/** El mes calendario inmediatamente anterior a `period` (`YYYY-MM`). */
+export function previousPeriod(period: string): string {
+  const [year, month] = period.split("-").map(Number);
+  const date = new Date(year, month - 2, 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+}
+
 export type DateRange = { from: string; to: string };
 
 /** Convierte `YYYY-MM` en el primer y último día calendario de ese mes. */

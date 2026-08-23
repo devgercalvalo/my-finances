@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/goals", label: "Metas" },
   { href: "/wealth", label: "Patrimonio" },
   { href: "/reports", label: "Reportes" },
+  { href: "/monthly-comparison", label: "Comparativo" },
   { href: "/settings", label: "Configuración" },
 ] as const;
 
