@@ -36,6 +36,8 @@ export { getTransactionDetail } from "./application/get-transaction-detail";
 export type { TransactionDetail } from "./application/get-transaction-detail";
 export { getExpenseTotalsByCategory } from "./application/get-expense-totals-by-category";
 export type { ExpenseTotalByCategory } from "./application/get-expense-totals-by-category";
+export { getIncomeExpenseTotals } from "./application/get-income-expense-totals";
+export type { IncomeExpenseTotals } from "./application/get-income-expense-totals";
 export {
   TRANSACTION_TYPES,
   TRANSACTION_TYPE_LABELS,
