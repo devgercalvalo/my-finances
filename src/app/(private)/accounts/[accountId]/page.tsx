@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { requireAuthenticatedUser } from "@/infrastructure/auth/current-user";
 import { getAccountDetail } from "@/modules/money/accounts/application/get-account-detail";
 import { EditAccountForm } from "@/modules/money/accounts/presentation/components/edit-account-form";
@@ -48,6 +49,13 @@ export default async function AccountDetailPage({
             className="block text-3xl"
           />
         </div>
+
+        <Link
+          href={`/accounts/${account.accountId}/cash-flow`}
+          className="mt-2 inline-block text-sm underline"
+        >
+          Ver flujo de efectivo →
+        </Link>
       </div>
 
       <section>
