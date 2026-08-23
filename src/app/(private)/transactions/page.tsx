@@ -80,6 +80,7 @@ export default async function TransactionsPage({
             <DropdownMenuItem href="/transactions/new/adjustment">
               Ajustar saldo
             </DropdownMenuItem>
+            <DropdownMenuItem href="/transactions/import">Importar CSV</DropdownMenuItem>
           </DropdownMenu>
         </div>
       </div>

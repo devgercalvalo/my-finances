@@ -19,6 +19,8 @@ export type RegisterIncomeInput = {
   operationDate: string;
   description: string;
   categoryId?: string | null;
+  /** Origen del registro cuando no viene de un formulario manual (por ejemplo, Automation/Imports). */
+  notes?: string | null;
 };
 
 export type RegisterIncomeError =
@@ -63,6 +65,7 @@ export async function registerIncome(
       categoryId,
       description: input.description,
       operationDate: input.operationDate,
+      notes: input.notes ?? null,
       movements: [{ accountId: account.value.accountId, amount }],
     }),
   );
