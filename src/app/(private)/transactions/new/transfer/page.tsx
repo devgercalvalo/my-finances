@@ -8,7 +8,7 @@ export default async function RegisterTransferPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Transferir</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Transferir</h1>
       <RegisterTransferForm accounts={accounts} />
     </div>
   );

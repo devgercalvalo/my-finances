@@ -42,7 +42,7 @@ export function HealthIndicatorCard({
       ) : (
         <>
           <div className="flex items-baseline gap-2">
-            <span className="font-mono text-2xl tabular-nums">{months}</span>
+            <span className="font-display text-3xl tabular-nums">{months}</span>
             <span className="text-sm text-(--color-text-secondary)">meses</span>
             {levelLabel && tone && (
               <span className={cn("text-sm font-medium", TONE_CLASSES[tone])}>

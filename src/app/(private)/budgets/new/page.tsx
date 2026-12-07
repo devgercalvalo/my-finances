@@ -12,7 +12,7 @@ export default async function NewBudgetPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Nuevo presupuesto</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Nuevo presupuesto</h1>
       <CreateBudgetForm categories={flattenCategoryTree(categoryTree)} />
     </div>
   );

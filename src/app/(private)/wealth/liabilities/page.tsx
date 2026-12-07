@@ -20,7 +20,7 @@ export default async function LiabilitiesPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Deudas</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Deudas</h1>
         <Link href="/wealth/liabilities/new" className={cn(buttonVariants())}>
           + Deuda
         </Link>

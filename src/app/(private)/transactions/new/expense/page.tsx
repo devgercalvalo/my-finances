@@ -13,7 +13,7 @@ export default async function RegisterExpensePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Registrar gasto</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Registrar gasto</h1>
       <RegisterExpenseForm
         accounts={accounts}
         categories={flattenCategoryTree(categoryTree)}

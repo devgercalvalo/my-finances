@@ -40,7 +40,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Navegación principal" className="flex flex-col gap-1">
+    <nav aria-label="Navegación principal" className="flex flex-col gap-0.5">
       {NAV_ITEMS.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -50,8 +50,11 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-2 text-sm text-(--color-text-primary) hover:bg-(--color-surface)",
-              active && "bg-(--color-surface) font-semibold",
+              // Ítem activo: marca de tinta a la izquierda, como el índice
+              // de una libreta (además de aria-current, no solo color).
+              "rounded-r-lg border-l-2 border-transparent px-3 py-2 text-sm text-(--color-text-secondary) transition-colors hover:bg-(--color-surface) hover:text-(--color-text-primary)",
+              active &&
+                "border-(--color-text-primary) bg-(--color-surface) font-medium text-(--color-text-primary)",
             )}
           >
             {item.label}
@@ -62,10 +65,25 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+/** Marca "Mis Finanzas" en la serif de títulos (design-system.md, 5). */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <Link
+      href="/dashboard"
+      className={cn(
+        "font-display block text-xl font-semibold tracking-tight text-(--color-text-primary)",
+        className,
+      )}
+    >
+      Mis Finanzas
+    </Link>
+  );
+}
+
 export function SidebarNav() {
   return (
-    <aside className="hidden w-56 shrink-0 border-r border-(--color-border) p-4 md:block">
-      <div className="mb-6 text-lg font-semibold">Mis Finanzas</div>
+    <aside className="hidden w-56 shrink-0 border-r border-(--color-border) px-3 py-5 md:block">
+      <BrandMark className="mb-6 px-3" />
       <NavLinks />
     </aside>
   );
@@ -97,7 +115,7 @@ export function MobileNav() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-(--color-border) px-3 text-sm font-medium text-(--color-text-primary)"
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-(--color-border) bg-(--color-surface) px-3 text-sm font-medium text-(--color-text-primary)"
       >
         <span aria-hidden="true">{open ? "✕" : "☰"}</span>
         Menú
@@ -113,7 +131,7 @@ export function MobileNav() {
           {/* Se posiciona bajo la barra superior (el <header> es `relative`). */}
           <div
             id="mobile-nav-panel"
-            className="absolute inset-x-0 top-full z-50 max-h-[80dvh] overflow-y-auto border-b border-(--color-border) bg-(--color-background) p-4 shadow-md"
+            className="absolute inset-x-0 top-full z-50 max-h-[80dvh] overflow-y-auto border-b border-(--color-border) bg-(--color-background) px-2 py-3 shadow-[0_12px_24px_rgb(40_30_10/0.12)]"
           >
             <NavLinks onNavigate={() => setOpen(false)} />
           </div>
@@ -137,16 +155,32 @@ export function MobileNav() {
  */
 let inAppNavigations = -1; // el primer render (carga inicial) no cuenta
 
+/** Sección principal de la ruta actual, si estamos en una subpantalla. */
+function useParentSection() {
+  const pathname = usePathname();
+  const section = NAV_ITEMS.find((item) => isActive(pathname, item.href));
+  return section && pathname !== section.href ? section : null;
+}
+
+/**
+ * Marca en la barra superior del teléfono, en el lugar del menú lateral.
+ * En subpantallas cede su espacio a "‹ Atrás": juntos no caben en 390 px.
+ */
+export function MobileBrand() {
+  if (useParentSection()) return null;
+  return <BrandMark className="truncate text-lg md:hidden" />;
+}
+
 export function BackButton() {
   const pathname = usePathname();
   const router = useRouter();
-  const section = NAV_ITEMS.find((item) => isActive(pathname, item.href));
+  const section = useParentSection();
 
   useEffect(() => {
     inAppNavigations += 1;
   }, [pathname]);
 
-  if (!section || pathname === section.href) {
+  if (!section) {
     return null;
   }
 
@@ -157,7 +191,7 @@ export function BackButton() {
         if (inAppNavigations > 0) router.back();
         else router.push(section.href);
       }}
-      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-medium text-(--color-text-primary) hover:bg-(--color-surface) md:hidden"
+      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-(--color-text-primary) hover:bg-(--color-surface) md:hidden"
     >
       <span aria-hidden="true">‹</span>
       Atrás

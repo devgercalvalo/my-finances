@@ -24,7 +24,7 @@ export default async function BudgetsPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Presupuestos</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Presupuestos</h1>
         <Link href="/budgets/new" className={cn(buttonVariants())}>
           + Presupuesto
         </Link>

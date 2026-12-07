@@ -8,7 +8,7 @@ export default async function NewLiabilityPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Nueva deuda</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Nueva deuda</h1>
       <CreateLiabilityForm assets={assets} />
     </div>
   );

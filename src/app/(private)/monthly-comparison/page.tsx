@@ -29,7 +29,7 @@ export default async function MonthlyComparisonPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Comparativo mensual</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Comparativo mensual</h1>
         <p className="text-sm text-(--color-text-secondary)">
           ¿Este mes estoy mejor o peor que el mes pasado?
         </p>

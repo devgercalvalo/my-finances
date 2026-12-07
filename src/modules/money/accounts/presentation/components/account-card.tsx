@@ -25,7 +25,7 @@ export function AccountCard({ account }: { account: AccountListItem }) {
         <CurrencyAmount
           amount={account.balance}
           currency={account.currencyCode}
-          className="mt-2 text-lg"
+          className="font-display mt-2 block text-2xl"
         />
         {isCreditCard && (
           <span className="text-xs text-(--color-text-secondary)">Deuda actual</span>

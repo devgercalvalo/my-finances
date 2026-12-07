@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   if (dashboard.accounts.length === 0) {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Bienvenido</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Bienvenido</h1>
         <p className="text-sm text-(--color-text-secondary)">
           Comienza agregando tu primera cuenta para empezar a controlar tus finanzas.
         </p>
@@ -39,7 +39,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-2xl font-semibold">Hola, {user.email}</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Hola, {user.email}</h1>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <MonthlySummarySection summary={dashboard.summary} />

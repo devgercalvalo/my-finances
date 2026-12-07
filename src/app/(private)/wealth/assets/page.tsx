@@ -18,7 +18,7 @@ export default async function AssetsPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Activos</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Activos</h1>
         <Link href="/wealth/assets/new" className={cn(buttonVariants())}>
           + Activo
         </Link>

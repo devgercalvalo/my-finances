@@ -60,6 +60,8 @@ Balance disponible, Patrimonio, Deuda — cada uno como una cifra destacada con 
 
 Una tarjeta por cuenta activa (nombre, tipo, saldo). Las tarjetas de crédito muestran su saldo negativo con una etiqueta adicional "Deuda" para evitar ambigüedad (complementa `docs/03-features/dashboard.md`, sección 9).
 
+**Orden** (decisión del usuario, 7 de diciembre de 2026): de mayor a menor saldo, así las tarjetas de crédito con deuda quedan al final, con la más endeudada hasta abajo. A igual saldo, por nombre. Solo aplica aquí: la pantalla de Cuentas sigue alfabética (`docs/03-features/accounts.md`, sección 15). Implementado en `src/modules/insights/dashboard/domain/account-order.ts`.
+
 Acción disponible: ir al detalle de la cuenta (`docs/05-ui/accounts.md`).
 
 ---

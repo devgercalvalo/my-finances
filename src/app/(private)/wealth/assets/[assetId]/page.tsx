@@ -31,7 +31,7 @@ export default async function AssetDetailPage({
     <div className="flex max-w-lg flex-col gap-8">
       <div>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{asset.name}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{asset.name}</h1>
           <AssetStatusActions assetId={asset.assetId} status={asset.status} />
         </div>
         <p className="text-sm text-(--color-text-secondary)">
@@ -55,19 +55,21 @@ export default async function AssetDetailPage({
 
       {asset.status === "ACTIVE" && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Nueva valuación</h2>
+          <h2 className="font-display mb-3 text-xl font-medium">Nueva valuación</h2>
           <RegisterValuationForm assetId={asset.assetId} />
         </section>
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Historial de valuaciones</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">
+          Historial de valuaciones
+        </h2>
         <ValuationsList valuations={asset.valuations} />
       </section>
 
       {asset.status === "ACTIVE" && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Editar información</h2>
+          <h2 className="font-display mb-3 text-xl font-medium">Editar información</h2>
           <EditAssetForm asset={asset} />
         </section>
       )}

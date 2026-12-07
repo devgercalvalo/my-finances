@@ -3,7 +3,7 @@ import { CreateAccountForm } from "@/modules/money/accounts/presentation/compone
 export default function NewAccountPage() {
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Nueva cuenta</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Nueva cuenta</h1>
       <CreateAccountForm />
     </div>
   );

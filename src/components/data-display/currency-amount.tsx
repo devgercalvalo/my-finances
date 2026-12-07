@@ -47,7 +47,9 @@ export function CurrencyAmount({
     <span
       className={cn(
         // nowrap: el signo y la cifra nunca se separan en dos renglones.
-        "font-mono whitespace-nowrap tabular-nums",
+        // Hereda la familia del contexto (texto o serif de `Stat`); las
+        // cifras tabulares mantienen las columnas alineadas (design-system, 5).
+        "whitespace-nowrap tabular-nums",
         resolvedTone === "positive" && "text-(--color-positive)",
         resolvedTone === "negative" && "text-(--color-negative)",
         resolvedTone === "neutral" && "text-(--color-text-primary)",

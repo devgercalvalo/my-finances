@@ -35,7 +35,7 @@ export default async function LiabilityDetailPage({
     <div className="flex max-w-lg flex-col gap-8">
       <div>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{liability.name}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{liability.name}</h1>
           <LiabilityStatusActions
             liabilityId={liability.liabilityId}
             status={liability.status}
@@ -69,12 +69,14 @@ export default async function LiabilityDetailPage({
       {liability.status === "ACTIVE" && (
         <>
           <section>
-            <h2 className="mb-3 text-lg font-medium">Actualizar saldo pendiente</h2>
+            <h2 className="font-display mb-3 text-xl font-medium">
+              Actualizar saldo pendiente
+            </h2>
             <RegisterBalanceForm liabilityId={liability.liabilityId} />
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-medium">Activo relacionado</h2>
+            <h2 className="font-display mb-3 text-xl font-medium">Activo relacionado</h2>
             <LinkAssetForm
               liabilityId={liability.liabilityId}
               assets={assets}
@@ -85,13 +87,13 @@ export default async function LiabilityDetailPage({
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Historial de saldo</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">Historial de saldo</h2>
         <BalanceHistoryList history={liability.balanceHistory} />
       </section>
 
       {liability.status === "ACTIVE" && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Editar información</h2>
+          <h2 className="font-display mb-3 text-xl font-medium">Editar información</h2>
           <EditLiabilityForm liability={liability} />
         </section>
       )}

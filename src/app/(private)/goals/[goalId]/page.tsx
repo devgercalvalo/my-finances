@@ -55,7 +55,7 @@ export default async function GoalDetailPage({
     <div className="flex max-w-lg flex-col gap-8">
       <div>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{goal.name}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{goal.name}</h1>
           <GoalStatusActions goalId={goal.goalId} status={goal.status} />
         </div>
         <p className="text-sm text-(--color-text-secondary)">
@@ -99,7 +99,7 @@ export default async function GoalDetailPage({
 
       {goal.status !== "COMPLETED" && goal.status !== "CANCELLED" && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Agregar aportación</h2>
+          <h2 className="font-display mb-3 text-xl font-medium">Agregar aportación</h2>
           <div className="mb-3 max-w-md">
             <TransactionSearchForm defaultValue={txSearch} />
           </div>
@@ -112,13 +112,13 @@ export default async function GoalDetailPage({
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Aportaciones</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">Aportaciones</h2>
         <ContributionsList contributions={goal.contributions} />
       </section>
 
       {goal.status !== "COMPLETED" && goal.status !== "CANCELLED" && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Editar meta</h2>
+          <h2 className="font-display mb-3 text-xl font-medium">Editar meta</h2>
           <EditGoalForm goal={goal} />
         </section>
       )}

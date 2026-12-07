@@ -21,7 +21,7 @@ export default async function GoalsPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Metas</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Metas</h1>
         <Link href="/goals/new" className={cn(buttonVariants())}>
           + Meta
         </Link>

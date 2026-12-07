@@ -30,8 +30,9 @@ export function Stat({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3 sm:flex-col sm:items-start sm:justify-start sm:gap-1">
-      <dt className="text-xs text-(--color-text-secondary)">{label}</dt>
-      <dd className="flex flex-col items-end gap-1 text-right sm:items-start sm:text-left">
+      <dt className="text-xs tracking-wide text-(--color-text-secondary)">{label}</dt>
+      {/* Cifra protagonista en la serif de títulos (design-system.md, 5). */}
+      <dd className="font-display flex flex-col items-end gap-1 text-right sm:items-start sm:text-left">
         {children}
       </dd>
     </div>

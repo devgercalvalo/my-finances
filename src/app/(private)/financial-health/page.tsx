@@ -18,7 +18,7 @@ export default async function FinancialHealthPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Salud financiera</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Salud financiera</h1>
         <p className="text-sm text-(--color-text-secondary)">
           ¿Estoy en una posición financiera sólida, o vulnerable ante un imprevisto?
         </p>

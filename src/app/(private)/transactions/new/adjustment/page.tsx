@@ -8,7 +8,7 @@ export default async function RegisterAdjustmentPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Ajustar saldo</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Ajustar saldo</h1>
       <RegisterAdjustmentForm accounts={accounts} />
     </div>
   );

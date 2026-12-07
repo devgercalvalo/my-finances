@@ -63,6 +63,13 @@ export class Money {
     return this.currency === other.currency && this.minorUnits === other.minorUnits;
   }
 
+  /** Negativo si este monto es menor, 0 si es igual, positivo si es mayor. */
+  compareTo(other: Money): number {
+    this.assertSameCurrency(other);
+    if (this.minorUnits === other.minorUnits) return 0;
+    return this.minorUnits < other.minorUnits ? -1 : 1;
+  }
+
   toDecimalString(): string {
     return minorUnitsToDecimalString(this.minorUnits);
   }

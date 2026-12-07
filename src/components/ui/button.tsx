@@ -4,16 +4,17 @@ import { cn } from "@/shared/presentation/cn";
 import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-[color,background-color,border-color,opacity,transform] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-text-primary)/40 focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-background) disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
           "bg-(--color-primary) text-(--color-primary-foreground) hover:opacity-90",
         secondary:
-          "bg-(--color-surface) text-(--color-text-primary) border border-(--color-border) hover:bg-(--color-border)/30",
+          "bg-(--color-surface) text-(--color-text-primary) border border-(--color-border) hover:border-(--color-text-secondary)/50 hover:bg-(--color-border)/30",
         ghost: "hover:bg-(--color-border)/30 text-(--color-text-primary)",
-        destructive: "bg-(--color-negative) text-white hover:opacity-90",
+        destructive:
+          "bg-(--color-negative) text-(--color-primary-foreground) hover:opacity-90",
         // Acciones con significado financiero (design-system.md, 4.2):
         // registrar ingreso / registrar gasto. Contorno + texto en el color
         // semántico, legible en modo claro y oscuro, y distinguibles entre

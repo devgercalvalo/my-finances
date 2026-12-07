@@ -18,7 +18,7 @@ export default async function EditCategoryPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Editar categoría</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Editar categoría</h1>
       <EditCategoryForm category={category} />
     </div>
   );

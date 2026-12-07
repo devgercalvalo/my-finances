@@ -5,7 +5,9 @@ export default function LoginPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Mis Finanzas</CardTitle>
+        <CardTitle className="font-display text-2xl font-semibold tracking-tight text-(--color-text-primary) normal-case">
+          Mis Finanzas
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <LoginForm />

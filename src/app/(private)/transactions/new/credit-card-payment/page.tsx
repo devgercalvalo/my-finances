@@ -13,7 +13,7 @@ export default async function RegisterCreditCardPaymentPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Pagar tarjeta</h1>
+      <h1 className="text-2xl font-semibold md:text-3xl">Pagar tarjeta</h1>
       <RegisterCreditCardPaymentForm
         sourceAccounts={sourceAccounts}
         creditCards={creditCards}

@@ -32,7 +32,9 @@ export default async function TransactionDetailPage({
     <div className="flex max-w-lg flex-col gap-6">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">{transaction.description}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">
+            {transaction.description}
+          </h1>
           <p className="text-sm text-(--color-text-secondary)">
             {[
               TRANSACTION_TYPE_LABELS[transaction.transactionType as TransactionType] ??

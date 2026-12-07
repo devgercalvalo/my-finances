@@ -12,7 +12,7 @@ export default async function AccountsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Cuentas</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Cuentas</h1>
         <Link href="/accounts/new" className={cn(buttonVariants())}>
           + Nueva cuenta
         </Link>

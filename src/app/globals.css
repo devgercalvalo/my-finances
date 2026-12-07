@@ -2,62 +2,70 @@
 
 /*
  * Tokens de Mis Finanzas — docs/05-ui/design-system.md, secciones 4-7.
- * Paleta clara por defecto; se redefine bajo prefers-color-scheme: dark.
- * El modo oscuro explícito (toggle) no está decidido para el MVP
- * (design-system.md, sección 4.3): solo seguimos la preferencia del SO.
+ * Dirección visual "Libreta cálida": papel y tinta. El modo oscuro sigue la
+ * preferencia del sistema (sección 4.3) con la misma paleta en tinta cálida.
  */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-
-  --color-background: #ffffff;
-  --color-surface: #f7f7f8;
-  --color-border: #e5e5e5;
-  --color-text-primary: #171717;
-  --color-text-secondary: #6b7280;
+  --color-background: #f3eee3; /* papel */
+  --color-surface: #fbf8f1; /* hoja: tarjetas y paneles */
+  --color-border: #e0d7c6;
+  --color-text-primary: #211d17; /* tinta */
+  --color-text-secondary: #6d6455;
 
   /* Colores financieros semánticos (docs/05-ui/design-system.md, 4.2) */
-  --color-positive: #1a7f4e;
-  --color-negative: #b3261e;
-  --color-warning: #b5720c;
-  --color-neutral: #52525b;
+  --color-positive: #2c6a3d; /* verde bosque */
+  --color-negative: #a3392a; /* rojo ladrillo */
+  --color-warning: #94650f; /* ocre */
+  --color-neutral: #5c574e;
 
-  --color-primary: #17403a;
-  --color-primary-foreground: #ffffff;
-}
+  --color-primary: #211d17;
+  --color-primary-foreground: #fbf8f1;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-background: #15130f;
+    --color-surface: #1e1b16;
+    --color-border: #342f27;
+    --color-text-primary: #ede6d8;
+    --color-text-secondary: #a59c8c;
 
-    --color-background: #0a0a0a;
-    --color-surface: #151515;
-    --color-border: #2a2a2a;
-    --color-text-primary: #ededed;
-    --color-text-secondary: #9ca3af;
+    --color-positive: #84c495;
+    --color-negative: #ec8b75;
+    --color-warning: #dcab52;
+    --color-neutral: #b3ab9b;
 
-    --color-positive: #4ade80;
-    --color-negative: #f87171;
-    --color-warning: #facc15;
-    --color-neutral: #a1a1aa;
+    --color-primary: #ede6d8;
+    --color-primary-foreground: #15130f;
 
-    --color-primary: #4ade80;
-    --color-primary-foreground: #0a0a0a;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-text-primary);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  /* Serif para títulos y cifras protagonistas (design-system.md, 5). */
+  --font-display: var(--font-fraunces);
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-positive) 22%, transparent);
+  }
 }
 
 /*

@@ -30,7 +30,7 @@ export default async function TrendsPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Tendencias</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Tendencias</h1>
         <p className="text-sm text-(--color-text-secondary)">
           ¿Cómo ha evolucionado mi dinero en los últimos meses?
         </p>

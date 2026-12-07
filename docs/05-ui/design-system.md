@@ -5,9 +5,9 @@
 ## Design System
 
 **Archivo:** `docs/05-ui/design-system.md`
-**Versión:** 1.0
+**Versión:** 1.1 (dirección visual "Libreta cálida")
 **Estado:** Draft
-**Última actualización:** 21 de agosto de 2026
+**Última actualización:** 7 de diciembre de 2026
 
 ---
 
@@ -37,39 +37,45 @@ Tailwind CSS + shadcn/ui, según `docs/02-architecture/tech-stack.md` (secciones
 
 # 4. Tokens de color
 
+**Dirección visual: "Libreta cálida"** (decisión del usuario, 7 de diciembre de 2026). Papel y tinta: fondo color papel, tarjetas como hojas un tono más claras, texto en tinta cálida y colores financieros terrosos. Valores en `src/app/globals.css`; ninguna pantalla usa colores fuera de estos tokens.
+
 ## 4.1 Colores neutros
 
-```text
-background       fondo de la aplicación
-surface           fondo de tarjetas y paneles
-border            líneas divisorias y bordes de tarjeta
-text-primary      texto principal
-text-secondary    texto de apoyo (fechas, etiquetas)
-```
+| Token            | Uso                                   | Claro     | Oscuro    |
+| ---------------- | ------------------------------------- | --------- | --------- |
+| `background`     | fondo de la aplicación (papel)        | `#f3eee3` | `#15130f` |
+| `surface`        | tarjetas y paneles (hoja)             | `#fbf8f1` | `#1e1b16` |
+| `border`         | líneas divisorias y bordes de tarjeta | `#e0d7c6` | `#342f27` |
+| `text-primary`   | texto principal (tinta)               | `#211d17` | `#ede6d8` |
+| `text-secondary` | texto de apoyo (fechas, etiquetas)    | `#6d6455` | `#a59c8c` |
+| `primary`        | botón principal (tinta sobre papel)   | `#211d17` | `#ede6d8` |
 
 ## 4.2 Colores financieros semánticos
 
 Un color siempre significa lo mismo en toda la aplicación (regla de convención, `docs/02-architecture/tech-stack.md` sección 7):
 
-```text
-positive   ingresos, saldos positivos, metas cumplidas, ahorro
-negative   gastos, deuda, saldos negativos, presupuestos excedidos
-warning    presupuestos cerca de su límite, alertas de atención
-neutral    transferencias, pagos de tarjeta (nunca son "buenos" ni "malos")
-```
+| Token      | Significado                                                      | Claro                   | Oscuro    |
+| ---------- | ---------------------------------------------------------------- | ----------------------- | --------- |
+| `positive` | ingresos, saldos positivos, metas cumplidas, ahorro              | `#2c6a3d` verde bosque  | `#84c495` |
+| `negative` | gastos, deuda, saldos negativos, presupuestos excedidos          | `#a3392a` rojo ladrillo | `#ec8b75` |
+| `warning`  | presupuestos cerca de su límite, alertas de atención             | `#94650f` ocre          | `#dcab52` |
+| `neutral`  | transferencias, pagos de tarjeta (nunca son "buenos" ni "malos") | `#5c574e`               | `#b3ab9b` |
 
 **Regla:** el color nunca es el único portador de significado (accesibilidad, sección 8). Todo estado con color también incluye texto o ícono (por ejemplo, "Excedido", no solo un tono rojo).
 
 ## 4.3 Modo oscuro
 
-No forma parte de una decisión tomada para el MVP. Se documenta como pendiente: si se incorpora, deberá definirse mediante una actualización a este documento antes de implementarse, no de forma ad hoc pantalla por pantalla.
+Sigue la preferencia del sistema operativo (`prefers-color-scheme`), sin interruptor dentro de la app (decisión del usuario, 7 de diciembre de 2026). Es la misma libreta en tinta cálida: mismos tokens, otros valores (tablas de 4.1 y 4.2).
 
 ---
 
 # 5. Tipografía
 
-- Una sola familia tipográfica para toda la aplicación, con buena legibilidad numérica (los montos son el contenido más importante de casi cualquier pantalla).
-- Los montos monetarios utilizan una variante tabular/monoespaciada para alinear cifras en listas y tarjetas.
+Dos familias, cada una con un papel fijo (sustituye la regla anterior de una sola familia, por decisión del usuario):
+
+- **Fraunces** (serif, `font-display`): títulos de página (`h1`), títulos de sección, la marca "Mis Finanzas" y las **cifras protagonistas** (montos de `Stat`, saldos de cuentas, indicadores grandes).
+- **Geist** (sans, por defecto): todo el texto y los montos dentro de listas y tablas.
+- Todo monto usa cifras tabulares (`tabular-nums`, en `CurrencyAmount`) para alinear columnas en listas y tarjetas.
 - Jerarquía mínima: título de página, título de sección, cuerpo, texto de apoyo. No se introducen más de cuatro tamaños de texto por pantalla.
 
 ---
@@ -77,8 +83,9 @@ No forma parte de una decisión tomada para el MVP. Se documenta como pendiente:
 # 6. Espaciado y layout
 
 - Escala de espaciado basada en los tokens por defecto de Tailwind (múltiplos de 4px), sin una escala propia adicional.
-- Contenido principal limitado a un ancho máximo legible en escritorio; en móvil ocupa el ancho disponible.
-- Las tarjetas (`Card` de shadcn/ui) son la unidad visual repetida para cuentas, presupuestos, metas y activos.
+- Las tarjetas (`Card`) son la unidad visual repetida para cuentas, presupuestos, metas y activos: hoja (`surface`) con borde fino, esquinas de 12 px y sombra casi imperceptible.
+- Contenido principal centrado con ancho máximo de 64 rem en escritorio; en móvil ocupa el ancho disponible.
+- Navegación: el ítem activo lleva una marca de tinta a la izquierda (como el índice de una libreta), además de `aria-current`.
 
 ---
 

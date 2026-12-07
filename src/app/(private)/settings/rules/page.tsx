@@ -18,7 +18,7 @@ export default async function CategorizationRulesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Reglas de categorización</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Reglas de categorización</h1>
         <p className="text-sm text-(--color-text-secondary)">
           Se aplican automáticamente al importar un CSV cuando una fila no trae categoría.
         </p>

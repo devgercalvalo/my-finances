@@ -29,7 +29,7 @@ export default async function AccountDetailPage({
     <div className="flex flex-col gap-8">
       <div>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{account.name}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{account.name}</h1>
           {account.status === "ACTIVE" && (
             <ArchiveAccountButton accountId={account.accountId} />
           )}
@@ -59,7 +59,7 @@ export default async function AccountDetailPage({
       </div>
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Editar información</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">Editar información</h2>
         <EditAccountForm account={account} />
       </section>
     </div>

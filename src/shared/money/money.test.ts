@@ -45,4 +45,16 @@ describe("Money", () => {
   it("rechaza un código de moneda inválido", () => {
     expect(() => Money.fromDecimalString("100.00", "mxn")).toThrow();
   });
+
+  it("compara montos sin punto flotante", () => {
+    const a = Money.fromDecimalString("0.3", "MXN");
+    expect(
+      a.compareTo(
+        Money.fromDecimalString("0.1", "MXN").add(Money.fromDecimalString("0.2", "MXN")),
+      ),
+    ).toBe(0);
+    expect(Money.fromDecimalString("-5", "MXN").compareTo(a)).toBeLessThan(0);
+    expect(a.compareTo(Money.fromDecimalString("-5", "MXN"))).toBeGreaterThan(0);
+    expect(() => a.compareTo(Money.fromDecimalString("1", "USD"))).toThrow();
+  });
 });

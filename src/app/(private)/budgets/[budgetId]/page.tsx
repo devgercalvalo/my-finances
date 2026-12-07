@@ -39,7 +39,7 @@ export default async function BudgetDetailPage({
     <div className="flex max-w-lg flex-col gap-8">
       <div>
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">{budget.name}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{budget.name}</h1>
           {budget.status === "ACTIVE" && (
             <DeactivateBudgetButton budgetId={budget.budgetId} />
           )}
@@ -89,12 +89,12 @@ export default async function BudgetDetailPage({
       </div>
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Duplicar para otro mes</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">Duplicar para otro mes</h2>
         <DuplicateBudgetForm budgetId={budget.budgetId} />
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Editar presupuesto</h2>
+        <h2 className="font-display mb-3 text-xl font-medium">Editar presupuesto</h2>
         <EditBudgetForm budget={budget} categories={flattenCategoryTree(categoryTree)} />
       </section>
     </div>

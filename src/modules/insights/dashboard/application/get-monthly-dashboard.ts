@@ -1,4 +1,5 @@
 import { listAccounts, type AccountListItem } from "@/modules/money/accounts";
+import { sortAccountsByBalanceDesc } from "../domain/account-order";
 import {
   getIncomeExpenseTotals,
   getTopExpenseCategories,
@@ -143,7 +144,7 @@ export async function getDashboard(
       debt: debt.toDecimalString(),
       currency: netWorth.currency,
     },
-    accounts,
+    accounts: sortAccountsByBalanceDesc(accounts),
     topCategories,
     recentTransactions: recentTransactions.data,
     budgets,

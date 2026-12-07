@@ -3,6 +3,7 @@ import { signOutAction } from "@/modules/identity/authentication/presentation/ac
 import { SubmitButton } from "@/components/ui/submit-button";
 import {
   BackButton,
+  MobileBrand,
   MobileNav,
   SidebarNav,
 } from "@/components/navigation/app-navigation";
@@ -23,7 +24,8 @@ export default async function PrivateLayout({ children }: { children: React.Reac
         <div className="flex min-w-0 items-center gap-3">
           <MobileNav />
           <BackButton />
-          <span className="truncate text-sm text-(--color-text-secondary)">
+          <MobileBrand />
+          <span className="hidden truncate text-sm text-(--color-text-secondary) md:inline">
             {user?.email}
           </span>
         </div>
@@ -36,7 +38,9 @@ export default async function PrivateLayout({ children }: { children: React.Reac
 
       <div className="flex flex-1">
         <SidebarNav />
-        <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
+        <main className="min-w-0 flex-1 p-4 md:p-8">
+          <div className="mx-auto w-full max-w-5xl">{children}</div>
+        </main>
       </div>
     </div>
   );

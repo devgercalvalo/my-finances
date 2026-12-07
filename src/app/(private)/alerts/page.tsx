@@ -12,7 +12,7 @@ export default async function AlertsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Alertas</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Alertas</h1>
         <p className="text-sm text-(--color-text-secondary)">
           ¿Hay algo que necesite mi atención ahora mismo?
         </p>

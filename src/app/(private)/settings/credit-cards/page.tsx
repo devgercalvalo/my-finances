@@ -27,7 +27,7 @@ export default async function CreditCardsSettingsPage() {
   return (
     <div className="flex max-w-2xl flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Tarjetas de crédito</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Tarjetas de crédito</h1>
         <p className="text-sm text-(--color-text-secondary)">
           Te avisaremos a las {REMINDER_HOUR}:00 am el día de corte y{" "}
           {PAYMENT_REMINDER_DAYS_BEFORE} días antes de la fecha límite de pago. Si un mes

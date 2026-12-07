@@ -45,7 +45,7 @@ export default async function AccountCashFlowPage({
         >
           ← {cashFlow.accountName}
         </Link>
-        <h1 className="text-2xl font-semibold">Flujo de efectivo</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">Flujo de efectivo</h1>
         <p className="text-sm text-(--color-text-secondary)">
           ¿Cómo llegó mi saldo a ser lo que es hoy, movimiento por movimiento?
         </p>

@@ -18,7 +18,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         // intrínseco y se colapsa en contenedores que se ajustan al
         // contenido; por eso date/month llevan un ancho mínimo legible.
         className={cn(
-          "block h-10 w-full min-w-0 appearance-none rounded-md border border-(--color-border) bg-(--color-surface) px-3 py-2 text-sm text-(--color-text-primary) placeholder:text-(--color-text-secondary) focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-date-and-time-value]:min-h-5 [&::-webkit-date-and-time-value]:text-left [&[type=date]]:min-w-36 [&[type=month]]:min-w-36",
+          "block h-10 w-full min-w-0 appearance-none rounded-lg border border-(--color-border) bg-(--color-background)/60 px-3 py-2 text-sm text-(--color-text-primary) transition-colors placeholder:text-(--color-text-secondary)/80 focus-visible:border-(--color-text-secondary) focus-visible:bg-(--color-surface) focus-visible:ring-2 focus-visible:ring-(--color-text-primary)/15 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-date-and-time-value]:min-h-5 [&::-webkit-date-and-time-value]:text-left [&[type=date]]:min-w-36 [&[type=month]]:min-w-36",
           className,
         )}
         {...props}

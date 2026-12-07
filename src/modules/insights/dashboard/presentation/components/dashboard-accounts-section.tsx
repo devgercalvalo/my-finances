@@ -30,7 +30,7 @@ export function DashboardAccountsSection({ accounts }: { accounts: AccountListIt
                   <CurrencyAmount
                     amount={account.balance}
                     currency={account.currencyCode}
-                    className="text-lg"
+                    className="font-display text-2xl"
                   />
                   {isCreditCard && (
                     <span className="text-xs text-(--color-text-secondary)">
