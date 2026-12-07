@@ -56,7 +56,7 @@ export function CreateRuleForm({ categories }: { categories: CategoryOption[] })
         </p>
       )}
 
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" pending={isPending}>
         {isPending ? "Guardando…" : "Crear regla"}
       </Button>
     </form>

@@ -5,7 +5,7 @@
 ## Mobile App
 
 **Archivo:** `docs/06-ideas/mobile-app.md`
-**Estado:** Idea (no comprometida)
+**Estado:** Idea (no comprometida) — la variante PWA ya se adoptó: ver `docs/02-architecture/decisions/ADR-003-pwa.md`. Una app nativa sigue siendo idea.
 **Última actualización:** 21 de agosto de 2026
 
 ---

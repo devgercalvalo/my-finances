@@ -1,0 +1,63 @@
+# Mis Finanzas — stack de producción ligero para Raspberry Pi (arquitectura B).
+# Solo lo que la app usa de Supabase: Postgres + Auth (GoTrue). La app Next.js
+# corre fuera de Docker como servicio systemd (my-finances.service).
+# Caddy (red del host) expone el puerto 80: /auth/v1/* -> GoTrue, resto -> Next.js.
+name: my-finances
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+    # Ajustes para 1 GB de RAM (Pi 3B+).
+    command: >
+      postgres -c shared_buffers=64MB -c work_mem=4MB -c maintenance_work_mem=32MB
+      -c effective_cache_size=256MB -c max_connections=30
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ${DATA_DIR:-./data}/postgres:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/00-init-auth.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  auth:
+    image: supabase/gotrue:v2.198.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9999:9999"
+    environment:
+      API_EXTERNAL_URL: ${PUBLIC_URL}/auth/v1
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@db:5432/postgres?search_path=auth
+      GOTRUE_SITE_URL: ${PUBLIC_URL}
+      GOTRUE_URI_ALLOW_LIST: ${PUBLIC_URL}/**
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      # Sin registro público (docs/03-features/authentication.md): los usuarios
+      # se crean con scripts/create-user.sh (API admin).
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      # Sin SMTP por ahora: "Olvidé mi contraseña" no enviará correos.
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${DATA_DIR:-./data}/caddy:/data

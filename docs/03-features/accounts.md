@@ -168,6 +168,8 @@ Su saldo podrá ser negativo.
 
 La deuda se calcula mediante el saldo confirmado.
 
+Puede guardar **día de corte** y **día límite de pago** (días fijos del mes) para recibir recordatorios push — ver `docs/03-features/credit-card-reminders.md`. Son los únicos datos exclusivos de tarjetas y viven en la propia cuenta, no en una tabla aparte (ADR-001).
+
 ---
 
 # 7. Flujo de creación

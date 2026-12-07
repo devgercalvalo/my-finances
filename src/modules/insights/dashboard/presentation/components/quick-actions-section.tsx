@@ -3,12 +3,16 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/shared/presentation/cn";
 
 const ACTIONS = [
-  { href: "/transactions/new/income", label: "Registrar ingreso" },
-  { href: "/transactions/new/expense", label: "Registrar gasto" },
-  { href: "/transactions/new/transfer", label: "Transferir" },
-  { href: "/transactions/new/credit-card-payment", label: "Pagar tarjeta" },
-  { href: "/budgets/new", label: "Crear presupuesto" },
-  { href: "/goals/new", label: "Crear meta" },
+  { href: "/transactions/new/income", label: "Registrar ingreso", variant: "positive" },
+  { href: "/transactions/new/expense", label: "Registrar gasto", variant: "negative" },
+  { href: "/transactions/new/transfer", label: "Transferir", variant: "secondary" },
+  {
+    href: "/transactions/new/credit-card-payment",
+    label: "Pagar tarjeta",
+    variant: "secondary",
+  },
+  { href: "/budgets/new", label: "Crear presupuesto", variant: "secondary" },
+  { href: "/goals/new", label: "Crear meta", variant: "secondary" },
 ] as const;
 
 /**
@@ -26,7 +30,7 @@ export function QuickActionsSection() {
           <Link
             key={action.href}
             href={action.href}
-            className={cn(buttonVariants({ size: "sm" }))}
+            className={cn(buttonVariants({ size: "sm", variant: action.variant }))}
           >
             {action.label}
           </Link>

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import type { RuleListItem } from "../../application/list-rules";
 import { deleteRuleAction } from "../actions/delete-rule-action";
 
@@ -26,9 +26,9 @@ export function RulesList({ rules }: { rules: RuleListItem[] }) {
               <span className="font-medium">{rule.categoryName}</span>
             </p>
             <form action={deleteRuleAction.bind(null, rule.ruleId)}>
-              <Button type="submit" variant="ghost" size="sm">
+              <SubmitButton variant="ghost" size="sm">
                 Eliminar
-              </Button>
+              </SubmitButton>
             </form>
           </Card>
         </li>

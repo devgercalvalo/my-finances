@@ -60,13 +60,13 @@ export default async function TransactionsPage({
         <div className="flex gap-2">
           <Link
             href="/transactions/new/income"
-            className={cn(buttonVariants({ size: "sm" }))}
+            className={cn(buttonVariants({ size: "sm", variant: "positive" }))}
           >
             + Ingreso
           </Link>
           <Link
             href="/transactions/new/expense"
-            className={cn(buttonVariants({ size: "sm" }))}
+            className={cn(buttonVariants({ size: "sm", variant: "negative" }))}
           >
             + Gasto
           </Link>

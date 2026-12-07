@@ -1,5 +1,6 @@
 import { CurrencyAmount } from "@/components/data-display/currency-amount";
 import { Card } from "@/components/ui/card";
+import { Stat, StatGrid } from "@/components/data-display/stat";
 import type { ComparisonFigure } from "../../application/get-monthly-comparison";
 import { VariationBadge } from "./variation-badge";
 
@@ -22,7 +23,7 @@ export function MonthlyComparisonSummary({
       <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Resumen comparado
       </h2>
-      <div className="grid grid-cols-3 gap-4">
+      <StatGrid>
         <FigureColumn label="Ingresos" figure={income} currency={currency} />
         <FigureColumn
           label="Gastos"
@@ -36,7 +37,7 @@ export function MonthlyComparisonSummary({
           positiveIsGood={false}
         />
         <FigureColumn label="Ahorro" figure={savings} currency={currency} />
-      </div>
+      </StatGrid>
     </Card>
   );
 }
@@ -53,8 +54,7 @@ function FigureColumn({
   positiveIsGood?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs text-(--color-text-secondary)">{label}</span>
+    <Stat label={label}>
       <CurrencyAmount amount={figure.current} currency={currency} className="text-xl" />
       <span className="text-xs text-(--color-text-secondary)">
         Mes anterior:{" "}
@@ -64,6 +64,6 @@ function FigureColumn({
         variationPercentage={figure.variationPercentage}
         positiveIsGood={positiveIsGood}
       />
-    </div>
+    </Stat>
   );
 }

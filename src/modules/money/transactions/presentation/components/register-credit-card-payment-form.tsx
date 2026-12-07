@@ -122,7 +122,7 @@ export function RegisterCreditCardPaymentForm({
         </p>
       )}
 
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" pending={isPending}>
         {isPending ? "Guardando…" : "Guardar"}
       </Button>
     </form>

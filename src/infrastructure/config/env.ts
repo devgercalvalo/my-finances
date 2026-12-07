@@ -9,11 +9,26 @@ import { z } from "zod";
  *
  * Ver docs/02-architecture/tech-stack.md, secciones 10, 12 y 14.
  */
+// Variable opcional: vacía ("" en .env.example) cuenta como no configurada.
+function optionalSecret(minLength: number) {
+  return z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().min(minLength).optional(),
+  );
+}
+
 const serverEnvSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL es obligatorio"),
   NEXT_PUBLIC_SUPABASE_URL: z.string().url(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+  // Notificaciones push (docs/03-features/credit-card-reminders.md). Opcionales:
+  // sin ellas la app funciona y la pantalla indica que no están configuradas.
+  // VAPID_PRIVATE_KEY y CRON_SECRET nunca deben llevar prefijo NEXT_PUBLIC_.
+  VAPID_PUBLIC_KEY: optionalSecret(1),
+  VAPID_PRIVATE_KEY: optionalSecret(1),
+  VAPID_SUBJECT: optionalSecret(1),
+  CRON_SECRET: optionalSecret(32),
 });
 
 function loadServerEnv() {

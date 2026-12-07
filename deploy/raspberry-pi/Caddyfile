@@ -1,0 +1,17 @@
+# Solo red local por ahora (HTTP). Con Tailscale se podrá cambiar a HTTPS.
+:80 {
+	encode gzip
+	# Endpoints internos (cron de recordatorios): solo desde la propia Pi,
+	# llamando directo a 127.0.0.1:3000. Desde fuera no existen. Va en su
+	# propio `handle`: un `respond` suelto se evaluaría DESPUÉS del handle
+	# general y nunca bloquearía nada.
+	handle /api/internal/* {
+		respond 404
+	}
+	handle_path /auth/v1/* {
+		reverse_proxy 127.0.0.1:9999
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

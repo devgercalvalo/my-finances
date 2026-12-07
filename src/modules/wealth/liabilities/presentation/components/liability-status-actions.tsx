@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { payOffLiabilityAction } from "../actions/pay-off-liability-action";
 import { cancelLiabilityAction } from "../actions/cancel-liability-action";
 
@@ -27,9 +27,9 @@ export function LiabilityStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="secondary" size="sm">
+        <SubmitButton variant="secondary" size="sm">
           Marcar como liquidada
-        </Button>
+        </SubmitButton>
       </form>
       <form
         action={cancelLiabilityAction.bind(null, liabilityId)}
@@ -40,9 +40,9 @@ export function LiabilityStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="destructive" size="sm">
+        <SubmitButton variant="destructive" size="sm">
           Cancelar
-        </Button>
+        </SubmitButton>
       </form>
     </div>
   );

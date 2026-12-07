@@ -50,7 +50,7 @@ export function ImportCsvForm() {
           </p>
         )}
 
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" pending={isPending}>
           {isPending ? "Importando…" : "Importar"}
         </Button>
       </form>

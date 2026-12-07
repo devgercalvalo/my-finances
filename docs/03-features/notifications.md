@@ -15,6 +15,8 @@
 
 La funcionalidad **Notifications** define cómo Mis Finanzas comunica al usuario información que requiere su atención: presupuestos cerca de su límite, presupuestos excedidos, metas alcanzadas, y otras señales relevantes.
 
+> **Actualización (1 de diciembre de 2026):** por decisión explícita del usuario, los **recordatorios de corte y pago de tarjetas de crédito** sí se envían como notificaciones push — ver `docs/03-features/credit-card-reminders.md`. Es la única excepción a RN-NOT-001/NOT-001/CA-NOT-001; el resto de este documento sigue vigente para los demás eventos.
+
 > **Nota sobre alcance:** el MVP **no incluye** un centro de notificaciones, notificaciones push ni correos electrónicos automáticos. Esta funcionalidad, durante la Fase 1 (Control), se limita a señales visuales **dentro de las pantallas que el usuario ya está consultando** (Dashboard, Budgets, Goals). Un sistema de notificaciones más completo pertenece al contexto `Notifications` descrito como extensión futura en `docs/01-domain/bounded-contexts.md` (sección 10) y no se implementará sin una decisión explícita adicional.
 
 ---

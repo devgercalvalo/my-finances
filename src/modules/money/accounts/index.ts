@@ -13,4 +13,13 @@ export type { AccountType } from "./domain/account-type";
 export {
   AccountNotFoundError,
   AccountAlreadyArchivedError,
+  NotACreditCardError,
+  InvalidCardDayError,
 } from "./domain/account-errors";
+export {
+  listCreditCardSchedules,
+  setCreditCardSchedule,
+} from "./application/credit-card-schedules";
+export type { CreditCardScheduleItem } from "./application/credit-card-schedules";
+export { addDays, isOccurrence, nextOccurrence } from "./domain/credit-card-schedule";
+export type { CreditCardSchedule } from "./domain/credit-card-schedule";

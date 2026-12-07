@@ -104,7 +104,7 @@ export function RegisterContributionForm({
         </p>
       )}
 
-      <Button type="submit" disabled={isPending || transactions.length === 0}>
+      <Button type="submit" pending={isPending} disabled={transactions.length === 0}>
         {isPending ? "Guardando…" : "Guardar"}
       </Button>
     </form>

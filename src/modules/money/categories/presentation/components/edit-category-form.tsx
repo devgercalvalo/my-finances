@@ -53,7 +53,7 @@ export function EditCategoryForm({ category }: { category: CategoryDetail }) {
         <p className="text-sm text-(--color-positive)">Cambios guardados.</p>
       )}
 
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" pending={isPending}>
         {isPending ? "Guardando…" : "Guardar cambios"}
       </Button>
     </form>

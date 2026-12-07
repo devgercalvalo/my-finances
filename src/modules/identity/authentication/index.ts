@@ -8,3 +8,4 @@ export {
   InvalidCredentialsError,
   NoActiveSessionError,
 } from "./domain/authentication-errors";
+export { getUserTimeZone } from "./application/get-user-time-zone";

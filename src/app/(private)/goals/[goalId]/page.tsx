@@ -3,6 +3,7 @@ import { requireAuthenticatedUser } from "@/infrastructure/auth/current-user";
 import { getGoalDetail } from "@/modules/planning/goals";
 import { listTransactions } from "@/modules/money/transactions";
 import { CurrencyAmount } from "@/components/data-display/currency-amount";
+import { Stat, StatGrid } from "@/components/data-display/stat";
 import {
   GOAL_PRIORITY_LABELS,
   GOAL_STATUS_LABELS,
@@ -72,33 +73,28 @@ export default async function GoalDetailPage({
           {goal.progressPercentage}%
         </p>
 
-        <div className="mt-4 grid grid-cols-3 gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">Acumulado</span>
+        <StatGrid className="mt-4">
+          <Stat label="Acumulado">
             <CurrencyAmount
               amount={goal.accumulatedAmount}
               currency={goal.currencyCode}
               tone="neutral"
             />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">Objetivo</span>
+          </Stat>
+          <Stat label="Objetivo">
             <CurrencyAmount
               amount={goal.targetAmount}
               currency={goal.currencyCode}
               tone="neutral"
             />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">
-              {goal.daysRemaining >= 0 ? "Faltan" : "Venció hace"}
-            </span>
+          </Stat>
+          <Stat label={goal.daysRemaining >= 0 ? "Faltan" : "Venció hace"}>
             <span className="text-sm">
               {Math.abs(goal.daysRemaining)} día
               {Math.abs(goal.daysRemaining) === 1 ? "" : "s"}
             </span>
-          </div>
-        </div>
+          </Stat>
+        </StatGrid>
       </div>
 
       {goal.status !== "COMPLETED" && goal.status !== "CANCELLED" && (

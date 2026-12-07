@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { markAssetSoldAction } from "../actions/mark-asset-sold-action";
 import { disposeAssetAction } from "../actions/dispose-asset-action";
 
@@ -30,9 +30,9 @@ export function AssetStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="secondary" size="sm">
+        <SubmitButton variant="secondary" size="sm">
           Marcar como vendido
-        </Button>
+        </SubmitButton>
       </form>
       <form
         action={disposeAssetAction.bind(null, assetId)}
@@ -43,9 +43,9 @@ export function AssetStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="destructive" size="sm">
+        <SubmitButton variant="destructive" size="sm">
           Dar de baja
-        </Button>
+        </SubmitButton>
       </form>
     </div>
   );

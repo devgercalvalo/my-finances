@@ -30,7 +30,11 @@ export function CurrencyAmount({
   tone = "auto",
   className,
 }: CurrencyAmountProps) {
-  const numericValue = Number(amount);
+  // Normaliza -0 a 0 (`-0 === 0`): un gasto de cero (`-${"0.00"}`) no debe
+  // mostrarse como "-$0.00". Un valor inválido sigue viéndose como NaN, no
+  // se disfraza de $0.00.
+  const parsed = Number(amount);
+  const numericValue = parsed === 0 ? 0 : parsed;
   const resolvedTone =
     tone === "auto" ? (numericValue < 0 ? "negative" : "positive") : tone;
 
@@ -42,7 +46,8 @@ export function CurrencyAmount({
   return (
     <span
       className={cn(
-        "font-mono tabular-nums",
+        // nowrap: el signo y la cifra nunca se separan en dos renglones.
+        "font-mono whitespace-nowrap tabular-nums",
         resolvedTone === "positive" && "text-(--color-positive)",
         resolvedTone === "negative" && "text-(--color-negative)",
         resolvedTone === "neutral" && "text-(--color-text-primary)",

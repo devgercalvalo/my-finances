@@ -1,7 +1,6 @@
 "use client";
 
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/shared/presentation/cn";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { setCategoryStatusAction } from "../actions/set-category-status-action";
 
 /**
@@ -31,12 +30,9 @@ export function CategoryStatusToggle({
         }
       }}
     >
-      <button
-        type="submit"
-        className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-      >
+      <SubmitButton variant="ghost" size="sm">
         {isInactive ? "Activar" : "Desactivar"}
-      </button>
+      </SubmitButton>
     </form>
   );
 }

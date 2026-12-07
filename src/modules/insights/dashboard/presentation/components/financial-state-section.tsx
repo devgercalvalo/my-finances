@@ -1,5 +1,6 @@
 import { CurrencyAmount } from "@/components/data-display/currency-amount";
 import { Card } from "@/components/ui/card";
+import { Stat, StatGrid } from "@/components/data-display/stat";
 import type { FinancialState } from "../../application/get-monthly-dashboard";
 
 /**
@@ -16,35 +17,30 @@ export function FinancialStateSection({ state }: { state: FinancialState }) {
       <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Estado financiero
       </h2>
-      <div className="grid grid-cols-3 gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-(--color-text-secondary)">
-            Balance disponible
-          </span>
+      <StatGrid>
+        <Stat label="Balance disponible">
           <CurrencyAmount
             amount={state.availableBalance}
             currency={state.currency}
             className="text-xl"
           />
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-(--color-text-secondary)">Patrimonio</span>
+        </Stat>
+        <Stat label="Patrimonio">
           <CurrencyAmount
             amount={state.netWorth}
             currency={state.currency}
             className="text-xl"
           />
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-(--color-text-secondary)">Deuda</span>
+        </Stat>
+        <Stat label="Deuda">
           <CurrencyAmount
             amount={state.debt}
             currency={state.currency}
             tone="negative"
             className="text-xl"
           />
-        </div>
-      </div>
+        </Stat>
+      </StatGrid>
     </Card>
   );
 }

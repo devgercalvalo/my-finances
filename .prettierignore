@@ -5,3 +5,7 @@ supabase/.branches/
 
 # Migraciones de Drizzle: SQL generado, no debe reformatearse.
 drizzle/migrations/
+
+# Lockfile: lo genera pnpm con su propio formato; reformatearlo produce
+# diffs enormes de solo comillas cada vez que se agrega una dependencia.
+pnpm-lock.yaml

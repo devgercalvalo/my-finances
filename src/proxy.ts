@@ -15,9 +15,10 @@ import { type NextRequest, NextResponse } from "next/server";
 // Rutas accesibles sin sesión (docs/05-ui/navigation.md, sección 8).
 const PUBLIC_PATHS = new Set(["/", "/login", "/forgot-password", "/reset-password"]);
 
-// Prefijos que nunca requieren sesión: health check y el intercambio de
-// código que establece la propia sesión.
-const PUBLIC_PREFIXES = ["/api/health", "/api/auth/callback"];
+// Prefijos que nunca requieren sesión: health check, el intercambio de
+// código que establece la propia sesión y los endpoints internos del cron
+// (protegidos por su propio secreto, ver api/internal/reminders/route.ts).
+const PUBLIC_PREFIXES = ["/api/health", "/api/auth/callback", "/api/internal/"];
 
 function isPublicPath(pathname: string): boolean {
   return (
@@ -75,6 +76,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // manifest.webmanifest, sw.js y los íconos deben ser públicos: el sistema
+    // los descarga sin cookies de sesión (ADR-003).
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

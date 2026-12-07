@@ -46,7 +46,7 @@ export function ForgotPasswordForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" pending={isPending}>
         {isPending ? "Enviando…" : "Enviar instrucciones"}
       </Button>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { deactivateBudgetAction } from "../actions/deactivate-budget-action";
 
 /**
@@ -22,9 +22,9 @@ export function DeactivateBudgetButton({ budgetId }: { budgetId: string }) {
         }
       }}
     >
-      <Button type="submit" variant="destructive" size="sm">
+      <SubmitButton variant="destructive" size="sm">
         Desactivar
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

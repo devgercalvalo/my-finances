@@ -51,7 +51,7 @@ export default async function AccountCashFlowPage({
         </p>
       </div>
 
-      <form className="flex items-end gap-2" method="get">
+      <form className="flex flex-wrap items-end gap-2" method="get">
         <div className="flex flex-col gap-1">
           <label htmlFor="from" className="text-xs text-(--color-text-secondary)">
             Desde

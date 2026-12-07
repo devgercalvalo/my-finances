@@ -1,0 +1,18 @@
+[Unit]
+Description=Mis Finanzas (Next.js)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gera
+WorkingDirectory=/opt/my-finances/app
+EnvironmentFile=/opt/my-finances/app.env
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1
+# Límite de heap para 1 GB de RAM.
+ExecStart=/usr/local/bin/node --max-old-space-size=256 server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

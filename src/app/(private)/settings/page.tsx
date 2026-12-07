@@ -19,6 +19,10 @@ export default function SettingsPage() {
       <Link href="/settings/rules" className="text-sm underline">
         Reglas de categorización automática →
       </Link>
+      <br />
+      <Link href="/settings/credit-cards" className="text-sm underline">
+        Tarjetas de crédito: corte, pago y notificaciones →
+      </Link>
     </div>
   );
 }

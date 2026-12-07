@@ -35,7 +35,7 @@ export function ReverseTransactionButton({ transactionId }: { transactionId: str
           {state.error}
         </p>
       )}
-      <Button type="submit" variant="destructive" size="sm" disabled={isPending}>
+      <Button type="submit" variant="destructive" size="sm" pending={isPending}>
         {isPending ? "Revirtiendo…" : "Revertir"}
       </Button>
     </form>

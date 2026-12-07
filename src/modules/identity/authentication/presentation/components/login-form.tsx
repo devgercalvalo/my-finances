@@ -39,7 +39,7 @@ export function LoginForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={isPending}>
+      <Button type="submit" pending={isPending}>
         {isPending ? "Iniciando sesión…" : "Iniciar sesión"}
       </Button>
 

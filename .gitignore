@@ -41,3 +41,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# despliegue Raspberry Pi: secretos y datos locales
+deploy/raspberry-pi/*.env
+deploy/raspberry-pi/data/
+
+# Caché local de pnpm
+/.pnpm-store/

@@ -4,6 +4,7 @@ import { getBudgetDetail } from "@/modules/planning/budgets";
 import { listCategories } from "@/modules/money/categories";
 import { flattenCategoryTree } from "@/modules/planning/budgets/presentation/flatten-categories";
 import { CurrencyAmount } from "@/components/data-display/currency-amount";
+import { Stat, StatGrid } from "@/components/data-display/stat";
 import { EditBudgetForm } from "@/modules/planning/budgets/presentation/components/edit-budget-form";
 import { DeactivateBudgetButton } from "@/modules/planning/budgets/presentation/components/deactivate-budget-button";
 import { DuplicateBudgetForm } from "@/modules/planning/budgets/presentation/components/duplicate-budget-form";
@@ -47,31 +48,28 @@ export default async function BudgetDetailPage({
           Categorías: {budget.categories.map((category) => category.name).join(", ")}
         </p>
 
-        <div className="mt-4 grid grid-cols-3 gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">Presupuestado</span>
+        <StatGrid className="mt-4">
+          <Stat label="Presupuestado">
             <CurrencyAmount
               amount={budget.amount}
               currency={budget.currencyCode}
               tone="neutral"
             />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">Gastado</span>
+          </Stat>
+          <Stat label="Gastado">
             <CurrencyAmount
               amount={budget.consumedAmount}
               currency={budget.currencyCode}
               tone="neutral"
             />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs text-(--color-text-secondary)">Disponible</span>
+          </Stat>
+          <Stat label="Disponible">
             <CurrencyAmount
               amount={budget.availableAmount}
               currency={budget.currencyCode}
             />
-          </div>
-        </div>
+          </Stat>
+        </StatGrid>
 
         <div className="mt-3 h-2 w-full rounded-full bg-(--color-border)">
           <div

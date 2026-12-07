@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { archiveAccountAction } from "../actions/archive-account-action";
 
 /**
@@ -22,9 +22,9 @@ export function ArchiveAccountButton({ accountId }: { accountId: string }) {
         }
       }}
     >
-      <Button type="submit" variant="destructive" size="sm">
+      <SubmitButton variant="destructive" size="sm">
         Archivar cuenta
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

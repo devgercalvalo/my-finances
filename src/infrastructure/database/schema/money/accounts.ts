@@ -5,6 +5,7 @@ import {
   date,
   index,
   pgTable,
+  smallint,
   text,
   timestamp,
   uuid,
@@ -37,6 +38,11 @@ export const financialAccounts = pgTable(
     description: text("description"),
     status: varchar("status", { length: 30 }).notNull().default("ACTIVE"),
     openedOn: date("opened_on"),
+    // Solo tarjetas de crédito (docs/03-features/credit-card-reminders.md):
+    // día del mes del corte y día límite de pago. Si el mes no tiene ese día
+    // (31 en febrero) se usa el último día del mes.
+    statementDay: smallint("statement_day"),
+    paymentDueDay: smallint("payment_due_day"),
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -57,6 +63,13 @@ export const financialAccounts = pgTable(
       sql`${table.status} in ('ACTIVE', 'INACTIVE', 'ARCHIVED')`,
     ),
     check("chk_financial_accounts_currency", sql`${table.currencyCode} ~ '^[A-Z]{3}$'`),
+    check(
+      "chk_financial_accounts_card_days",
+      sql`(${table.statementDay} is null and ${table.paymentDueDay} is null)
+        or (${table.accountType} = 'CREDIT_CARD'
+          and ${table.statementDay} between 1 and 31
+          and ${table.paymentDueDay} between 1 and 31)`,
+    ),
     check(
       "chk_financial_accounts_archived",
       sql`${table.status} <> 'ARCHIVED' or ${table.archivedAt} is not null`,

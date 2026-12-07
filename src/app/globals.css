@@ -59,3 +59,21 @@ body {
   color: var(--color-text-primary);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/*
+ * Safari de iOS hace zoom automático al enfocar un campo con letra menor a
+ * 16 px, y no lo revierte al salir: la página queda ampliada y fuera del
+ * diseño responsivo. En teléfono (< md) todo control de formulario usa 16 px.
+ *
+ * Va fuera de cualquier @layer a propósito: el CSS sin capa gana sobre las
+ * utilidades de Tailwind (`text-sm` en cada <Input>/<select>), así una sola
+ * regla cubre todos los formularios actuales y futuros. No se usa
+ * `maximum-scale=1` en el viewport porque impediría ampliar con los dedos.
+ */
+@media (width < 48rem) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

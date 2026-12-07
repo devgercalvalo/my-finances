@@ -42,7 +42,7 @@ export function LinkAssetForm({
           ))}
         </select>
       </div>
-      <Button type="submit" variant="secondary" size="sm" disabled={isPending}>
+      <Button type="submit" variant="secondary" size="sm" pending={isPending}>
         {isPending ? "Guardando…" : "Asociar"}
       </Button>
       {state.error && (

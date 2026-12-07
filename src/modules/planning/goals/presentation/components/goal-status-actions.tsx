@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { pauseGoalAction } from "../actions/pause-goal-action";
 import { reactivateGoalAction } from "../actions/reactivate-goal-action";
 import { completeGoalAction } from "../actions/complete-goal-action";
@@ -34,17 +34,17 @@ export function GoalStatusActions({
             if (!confirmed) event.preventDefault();
           }}
         >
-          <Button type="submit" variant="secondary" size="sm">
+          <SubmitButton variant="secondary" size="sm">
             Pausar
-          </Button>
+          </SubmitButton>
         </form>
       )}
 
       {status === "PAUSED" && (
         <form action={reactivateGoalAction.bind(null, goalId)}>
-          <Button type="submit" variant="secondary" size="sm">
+          <SubmitButton variant="secondary" size="sm">
             Reactivar
-          </Button>
+          </SubmitButton>
         </form>
       )}
 
@@ -55,9 +55,9 @@ export function GoalStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="secondary" size="sm">
+        <SubmitButton variant="secondary" size="sm">
           Completar
-        </Button>
+        </SubmitButton>
       </form>
 
       <form
@@ -69,9 +69,9 @@ export function GoalStatusActions({
           if (!confirmed) event.preventDefault();
         }}
       >
-        <Button type="submit" variant="destructive" size="sm">
+        <SubmitButton variant="destructive" size="sm">
           Cancelar
-        </Button>
+        </SubmitButton>
       </form>
     </div>
   );

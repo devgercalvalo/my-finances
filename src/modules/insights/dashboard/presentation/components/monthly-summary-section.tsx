@@ -1,5 +1,6 @@
 import { CurrencyAmount } from "@/components/data-display/currency-amount";
 import { Card } from "@/components/ui/card";
+import { Stat, StatGrid } from "@/components/data-display/stat";
 import type { MonthlySummary } from "../../application/get-monthly-dashboard";
 
 /**
@@ -13,7 +14,7 @@ export function MonthlySummarySection({ summary }: { summary: MonthlySummary }) 
       <h2 className="mb-3 text-sm font-medium text-(--color-text-secondary)">
         Resumen del mes
       </h2>
-      <div className="grid grid-cols-3 gap-4">
+      <StatGrid>
         <SummaryFigure
           label="Ingresos"
           amount={summary.income}
@@ -29,7 +30,7 @@ export function MonthlySummarySection({ summary }: { summary: MonthlySummary }) 
           amount={summary.savings}
           currency={summary.currency}
         />
-      </div>
+      </StatGrid>
     </Card>
   );
 }
@@ -44,9 +45,8 @@ function SummaryFigure({
   currency: string;
 }) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs text-(--color-text-secondary)">{label}</span>
+    <Stat label={label}>
       <CurrencyAmount amount={amount} currency={currency} className="text-xl" />
-    </div>
+    </Stat>
   );
 }

@@ -39,7 +39,7 @@ export function DuplicateBudgetForm({ budgetId }: { budgetId: string }) {
           defaultValue={defaultPeriod}
         />
       </div>
-      <Button type="submit" variant="secondary" size="sm" disabled={isPending}>
+      <Button type="submit" variant="secondary" size="sm" pending={isPending}>
         {isPending ? "Duplicando…" : "Duplicar"}
       </Button>
       {state.error && (

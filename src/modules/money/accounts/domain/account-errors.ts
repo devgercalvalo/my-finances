@@ -15,3 +15,22 @@ export class AccountAlreadyArchivedError extends DomainError {
     super("ALREADY_ARCHIVED", "Esta cuenta ya está archivada.");
   }
 }
+
+/**
+ * RN-CCR-001 (docs/03-features/credit-card-reminders.md): solo las tarjetas
+ * de crédito tienen día de corte y de pago.
+ */
+export class NotACreditCardError extends DomainError {
+  constructor() {
+    super(
+      "NOT_A_CREDIT_CARD",
+      "Solo las tarjetas de crédito tienen día de corte y de pago.",
+    );
+  }
+}
+
+export class InvalidCardDayError extends DomainError {
+  constructor() {
+    super("INVALID_CARD_DAY", "El día de corte y el de pago deben estar entre 1 y 31.");
+  }
+}
